@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.1",
+  "project": "أطلس العلماء الوسطيين — قاعدة البيانات المرجعية",
+  "principles": {
+    "no_numeric_ratings": true,
+    "descriptive_tagging_only": true,
+    "anti_hallucination_rag_required": true,
+    "collective_committee_approval_min": 3
+  },
+  "entities": {
+    "scholar": {
+      "required_fields": [
+        "id",
+        "full_name",
+        "short_name",
+        "madhhab",
+        "era",
+        "death_year_hijri",
+        "city_region",
+        "rank_in_school",
+        "spotlight_summary",
+        "human_worldly_otherworldly_bridge",
+        "matrix_tags",
+        "lineage",
+        "verified_sources",
+        "editorial_status"
+      ],
+      "matrix_axes": [
+        "fiqh_practical",
+        "usul_maqasid",
+        "spiritual_human",
+        "encyclopedic_integration"
+      ],
+      "editorial_workflow_states": [
+        "draft",
+        "submitted_by_researcher",
+        "madhhab_peer_review",
+        "committee_approved",
+        "published",
+        "needs_correction"
+      ]
+    },
+    "verified_source_citation": {
+      "required_fields": [
+        "source_id",
+        "scholar_or_council_id",
+        "book_title",
+        "editor_muhaqqiq",
+        "publisher",
+        "edition",
+        "volume",
+        "page",
+        "digital_url",
+        "verification_status"
+      ],
+      "verification_statuses": [
+        "verified_exact",
+        "meaning_needs_context",
+        "unverified_in_index"
+      ]
+    },
+    "fiqh_council": {
+      "required_fields": [
+        "id",
+        "name",
+        "scope",
+        "established_info",
+        "methodology",
+        "core_contemporary_domains",
+        "official_archive_note"
+      ]
+    },
+    "audit_changelog_entry": {
+      "required_fields": [
+        "entry_id",
+        "target_id",
+        "version",
+        "reviewed_by_role",
+        "change_summary",
+        "source_reference",
+        "updated_at"
+      ]
+    }
+  },
+  "sample_fiqh_councils": [
+    {
+      "id": "iifa-jeddah",
+      "name": "مجمع الفقه الإسلامي الدولي",
+      "scope": "دولي — تابع لمنظمة التعاون الإسلامي",
+      "established_info": "تأسس بقرار مؤتمر القمة الإسلامي الثالث لتمثيل علماء الأمة في الاجتهاد الجماعي.",
+      "methodology": "الاجتهاد الجماعي المقارن بين المذاهب الفقهية المعتمدة مع الاستعانة بخبراء الطب والاقتصاد والقانون.",
+      "core_contemporary_domains": [
+        "المعاملات المالية والمصارف الإسلامية",
+        "التقنيات الطبية الحديثة والتلقيح الصناعي",
+        "حقوق الملكية الفكرية",
+        "النوازل المعاصرة والاقتصاد الرقمي"
+      ],
+      "official_archive_note": "تُعتمد قرارات المجمع من أرشيفه الرسمي بعد ذكر رقم القرار والدورة."
+    },
+    {
+      "id": "mwl-council",
+      "name": "المجمع الفقهي الإسلامي (رابطة العالم الإسلامي)",
+      "scope": "دولي — مكة المكرمة",
+      "established_info": "هيئة علمية مستقلة تضم نخبة من فقهاء المذاهب والعلماء المتخصصين.",
+      "methodology": "بحث المسائل المستجدة عبر أوراق عمل علمية محكّمة يصدر بعدها قرار جماعي مسبّب.",
+      "core_contemporary_domains": [
+        "النوازل الطبية والعضوية",
+        "التأمين التكافلي والتجاري",
+        "فقه الأقليات والقضايا الأسرية المستجدة"
+      ],
+      "official_archive_note": "يُشترط توثيق رقم الدورة ونص القرار الكامل دون اجتزاء."
+    },
+    {
+      "id": "ecfr-council",
+      "name": "المجلس الأوروبي للإفتاء والبحوث",
+      "scope": "إقليمي — فقه الجاليات والأقليات المسلمة",
+      "established_info": "مؤسسة علمية جماعية تهدف لضبط الفتوى للمسلمين في المجتمعات غير المسلمة.",
+      "methodology": "فقه المآلات والموازنات والمقاصد في إطار المذاهب الأربعة مع احترام قوانين المواطنة.",
+      "core_contemporary_domains": [
+        "فقه المواطنة والتعايش",
+        "نوازل الأسرة والميراث في بلاد الغرب",
+        "المعاملات المالية في البيئات غير الإسلامية"
+      ],
+      "official_archive_note": "تُربط القرارات بظرفها المكاني وبيان الضوابط والشروط الاستثنائية."
+    },
+    {
+      "id": "algeria-hci",
+      "name": "المجلس الإسلامي الأعلى (الجزائر)",
+      "scope": "وطني — مرجعية وسطية ومالكية",
+      "established_info": "هيئة استشارية علمية دستورية في الجزائر تعنى بتأصيل المرجعية الدينية الوطنية المعتدلة.",
+      "methodology": "ترسيخ الوسطية المالكية والانفتاح الحضاري ومواجهة التطرف والفوضى الإفتائية.",
+      "core_contemporary_domains": [
+        "الأسرة والمجتمع الجزائري",
+        "الأمن الفكري والوسطية",
+        "القضايا الأخلاقية والمعاصرة"
+      ],
+      "official_archive_note": "يُرجع إلى البيانات والتوصيات الرسمية المنشورة عن المجلس ولجانه العلمية."
+    }
+  ],
+  "sample_citation_record": {
+    "source_id": "src-ibn-ashur-maqasid-01",
+    "scholar_or_council_id": "ibn-ashur",
+    "book_title": "مقاصد الشريعة الإسلامية",
+    "editor_muhaqqiq": "يُستكمل من الطبعة المحقّقة المعتمدة قبل النشر",
+    "publisher": "دار النشر المعتمدة (قيد التوثيق)",
+    "edition": "",
+    "volume": "",
+    "page": "",
+    "digital_url": "",
+    "verification_status": "meaning_needs_context"
+  },
+  "search_architecture": {
+    "mode": "local_deterministic",
+    "description_ar": "بحث محلي حتمي داخل بيانات البطاقات المضمّنة في المتصفح فقط؛ ليس RAG سحابياً ولا نموذج ذكاء اصطناعي توليدياً.",
+    "external_ai_connected": false
+  },
+  "moderation_definition": {
+    "type": "analytical_descriptive_only",
+    "numeric_star_ratings_allowed": false,
+    "takfir_or_disparagement_allowed": false,
+    "criteria": [
+      "recognition_of_valid_ikhtilaf",
+      "consideration_of_maqasid_and_urf",
+      "verifiable_primary_sources",
+      "institutional_or_textual_continuity"
+    ]
+  },
+  "verification_ladder_7_stages": [
+    {
+      "stage": 1,
+      "code": "draft",
+      "label_ar": "مسودة أولية"
+    },
+    {
+      "stage": 2,
+      "code": "id_locked",
+      "label_ar": "تثبيت المعرّف الثابت"
+    },
+    {
+      "stage": 3,
+      "code": "edition_recorded",
+      "label_ar": "تحديد الكتاب والطبعة"
+    },
+    {
+      "stage": 4,
+      "code": "print_page_verified",
+      "label_ar": "مطابقة الجزء والصفحة المطبوعة"
+    },
+    {
+      "stage": 5,
+      "code": "relations_classified",
+      "label_ar": "مراجعة المذهب وتصنيف العلاقات التاريخية"
+    },
+    {
+      "stage": 6,
+      "code": "external_peer_review",
+      "label_ar": "تحكيم علمي خارجي مستقل"
+    },
+    {
+      "stage": 7,
+      "code": "publication_approved",
+      "label_ar": "اعتماد النشر النهائي"
+    }
+  ],
+  "historical_relation_types": [
+    "direct_teacher_student",
+    "same_school_transmission",
+    "contemporary_contact_and_influence",
+    "institutional_affiliation"
+  ],
+  "release_gate": {
+    "external_committee_approvals_count": 0,
+    "local_checkboxes_are_official_signatures": false,
+    "status": "draft_awaiting_external_scholarly_review"
+  },
+  "stable_ids_preserved": {
+    "scholars_count": 20,
+    "scholar_ids": [
+      "abu-hanifa",
+      "abu-yusuf",
+      "sarakhsi",
+      "ibn-abidin",
+      "zarqa",
+      "malik",
+      "ibn-rushd-jadd",
+      "shatibi",
+      "ibn-ashur",
+      "ibn-badis",
+      "shafii",
+      "ghazali",
+      "nawawi",
+      "suyuti",
+      "zuhayli",
+      "ahmad",
+      "ibn-qudama",
+      "ibn-rajab",
+      "buhuti",
+      "saadi"
+    ],
+    "council_ids": [
+      "iifa-jeddah",
+      "mwl-council",
+      "ecfr-council",
+      "algeria-hci",
+      "aaoifi-bahrain"
+    ]
+  },
+  "verified_shamela_links_count": 28,
+  "verified_scholars_linked_count": 19,
+  "verified_primary_source_links": {
+    "abu-hanifa": [
+      {
+        "title": "الفقه الأكبر",
+        "edition": "مكتبة الفرقان، 1419 هـ",
+        "url": "https://shamela.ws/book/6388"
+      }
+    ],
+    "abu-yusuf": [
+      {
+        "title": "الخراج",
+        "edition": "المكتبة الأزهرية للتراث",
+        "url": "https://shamela.ws/book/26333"
+      }
+    ],
+    "sarakhsi": [
+      {
+        "title": "المبسوط (30 جزءاً)",
+        "edition": "مطبعة السعادة / دار المعرفة",
+        "url": "https://shamela.ws/book/5423"
+      }
+    ],
+    "ibn-abidin": [
+      {
+        "title": "حاشية رد المحتار على الدر المختار",
+        "edition": "مصطفى البابي الحلبي، ط 2 (1966م)",
+        "url": "https://shamela.ws/book/21613"
+      },
+      {
+        "title": "تكملة رد المحتار (قرة عيون الأخيار)",
+        "edition": "دار الفكر، بيروت (1995م)",
+        "url": "https://shamela.ws/book/918"
+      }
+    ],
+    "zarqa": [],
+    "malik": [
+      {
+        "title": "موطأ مالك (رواية يحيى - ت الأعظمي)",
+        "edition": "مؤسسة زايد، 1425 هـ",
+        "url": "https://shamela.ws/book/28107"
+      },
+      {
+        "title": "موطأ مالك (ت محمد فؤاد عبد الباقي)",
+        "edition": "المكتبة الشاملة",
+        "url": "https://shamela.ws/book/1699"
+      }
+    ],
+    "ibn-rushd-jadd": [
+      {
+        "title": "المقدمات الممهدات",
+        "edition": "دار الغرب الإسلامي، ت محمد حجي (1988م)",
+        "url": "https://shamela.ws/book/21735"
+      }
+    ],
+    "shatibi": [
+      {
+        "title": "الموافقات في أصول الشريعة",
+        "edition": "دار ابن عفان، ت مشهور آل سلمان (1997م)",
+        "url": "https://shamela.ws/book/11435"
+      }
+    ],
+    "ibn-ashur": [
+      {
+        "title": "التحرير والتنوير (30 جزءاً)",
+        "edition": "الدار التونسية للنشر (1984م)",
+        "url": "https://shamela.ws/book/9776"
+      },
+      {
+        "title": "مقاصد الشريعة الإسلامية",
+        "edition": "وزارة الأوقاف، قطر، ت ابن الخوجة (2004م)",
+        "url": "https://shamela.ws/book/17094"
+      }
+    ],
+    "ibn-badis": [
+      {
+        "title": "آثار ابن باديس (4 أجزاء)",
+        "edition": "الشركة الجزائرية، إعداد عمار الطالبي (1968م)",
+        "url": "https://shamela.ws/book/9140"
+      },
+      {
+        "title": "تفسير ابن باديس: مجالس التذكير",
+        "edition": "دار الكتب العلمية، بيروت (1995م)",
+        "url": "https://shamela.ws/book/9532"
+      }
+    ],
+    "shafii": [
+      {
+        "title": "الأم",
+        "edition": "دار الفكر، بيروت، ط 2 (1983م)",
+        "url": "https://shamela.ws/book/1655"
+      },
+      {
+        "title": "الرسالة",
+        "edition": "مصطفى البابي الحلبي، ت أحمد شاكر (1938م)",
+        "url": "https://shamela.ws/book/8180"
+      }
+    ],
+    "ghazali": [
+      {
+        "title": "إحياء علوم الدين",
+        "edition": "دار المعرفة، بيروت (4 أجزاء)",
+        "url": "https://shamela.ws/book/9472"
+      },
+      {
+        "title": "المستصفى من علم الأصول",
+        "edition": "دار الكتب العلمية (1993م)",
+        "url": "https://shamela.ws/book/5459"
+      }
+    ],
+    "nawawi": [
+      {
+        "title": "المجموع شرح المهذب",
+        "edition": "الطباعة المنيرية، القاهرة",
+        "url": "https://shamela.ws/book/2186"
+      }
+    ],
+    "suyuti": [
+      {
+        "title": "الإتقان في علوم القرآن",
+        "edition": "الهيئة المصرية العامة للكتاب، ت محمد أبو الفضل إبراهيم",
+        "url": "https://shamela.ws/book/11728"
+      }
+    ],
+    "zuhayli": [
+      {
+        "title": "الفقه الإسلامي وأدلته (11 جزءاً)",
+        "edition": "دار الفكر، دمشق، ط 4 المنقحة",
+        "url": "https://shamela.ws/book/384"
+      }
+    ],
+    "ahmad": [
+      {
+        "title": "مسند الإمام أحمد بن حنبل",
+        "edition": "مؤسسة الرسالة، ت شعيب الأرنؤوط (2001م)",
+        "url": "https://shamela.ws/book/25794"
+      }
+    ],
+    "ibn-qudama": [
+      {
+        "title": "المغني لابن قدامة",
+        "edition": "دار عالم الكتب، ت التركي والحلو (1997م)",
+        "url": "https://shamela.ws/book/6910"
+      },
+      {
+        "title": "المغني (ط مكتبة القاهرة)",
+        "edition": "مكتبة القاهرة (1968م)",
+        "url": "https://shamela.ws/book/8463"
+      }
+    ],
+    "ibn-rajab": [
+      {
+        "title": "جامع العلوم والحكم (ت الأرنؤوط)",
+        "edition": "مؤسسة الرسالة، ط 7 (1997م)",
+        "url": "https://shamela.ws/book/4268"
+      },
+      {
+        "title": "جامع العلوم والحكم (ت أبي النور)",
+        "edition": "دار السلام، القاهرة، ط 2 (2004م)",
+        "url": "https://shamela.ws/book/10443"
+      }
+    ],
+    "buhuti": [
+      {
+        "title": "كشاف القناع عن متن الإقناع",
+        "edition": "وزارة العدل السعودية (15 جزءاً)",
+        "url": "https://shamela.ws/book/622"
+      },
+      {
+        "title": "كشاف القناع (ت مصيلحي)",
+        "edition": "مكتبة النصر الحديثة بالرياض",
+        "url": "https://shamela.ws/book/21642"
+      }
+    ],
+    "saadi": [
+      {
+        "title": "تيسير الكريم الرحمن (تفسير السعدي)",
+        "edition": "مؤسسة الرسالة، ت عبد الرحمن اللويحق",
+        "url": "https://shamela.ws/book/42"
+      }
+    ]
+  }
+}

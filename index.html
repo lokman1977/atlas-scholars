@@ -468,7 +468,7 @@
         <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-4 space-y-2.5">
           <span class="text-xs font-semibold text-[#8A5D12] flex items-center gap-1.5">
             <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
-            سلاسل تلمذة مباشرة موثّقة تاريخياً داخل الأطلس (اضغط على أي اسم لفتح بطاقته)
+            علاقات علمية وتاريخية مصنّفة داخل الأطلس — تمييز التلمذة المباشرة عن المعاصرة والتأثّر (اضغط على أي اسم لفتح بطاقته)
           </span>
           <div class="flex flex-col gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -488,9 +488,9 @@
               <button type="button" data-chain-open="ahmad" class="px-2.5 py-1 rounded-lg bg-[#F6EEF5] text-[#672D61] border border-[#E3C9E0] font-medium hover:opacity-85">أحمد بن حنبل (بغداد)</button>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[#6B7570] font-medium ml-1">سند المدرسة المغاربية الإصلاحية:</span>
+              <span class="text-[#6B7570] font-medium ml-1">معاصرة واتصال علمي إصلاحي (غير مصنّف كتلمذة سندية مباشرة):</span>
               <button type="button" data-chain-open="ibn-ashur" class="px-2.5 py-1 rounded-lg bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5] font-medium hover:opacity-85">الطاهر بن عاشور (تونس)</button>
-              <span class="text-[#B48738]">←</span>
+              <span class="text-[#B48738]" title="معاصرة وتبادل علمي وتقدير متبادل">↔</span>
               <button type="button" data-chain-open="ibn-badis" class="px-2.5 py-1 rounded-lg bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5] font-medium hover:opacity-85">عبد الحميد بن باديس (قسنطينة)</button>
             </div>
           </div>
@@ -681,6 +681,28 @@
         </div>
       </div>
 
+      <!-- v1.1 Scientific Governance Summary -->
+      <div class="bg-[#FAF8F3] rounded-2xl border border-[#DDD5C5] p-6 space-y-4">
+        <div>
+          <span class="text-xs font-semibold text-[#8A5D12] block mb-0.5">ضوابط الإصدار v1.1</span>
+          <h3 class="font-amiri text-2xl font-bold text-[#0F4C4C]">التعريف التحليلي للوسطية، وسلّم التحقق (7 مراحل)، وحدود البحث</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+          <div class="bg-white rounded-xl border border-[#EDE6D8] p-3.5 space-y-1">
+            <strong class="block text-[#0F4C4C]">تعريف «الوسطية» التحليلي</strong>
+            <p class="text-[#45504B]">منهج علمي وصفي لا يعني الترتيب التفاضلي بين الأئمة، بل يقوم على: استيعاب الخلاف الفقهي المعتبر، مراعاة المقاصد والواقع والعرف، التحقق من المصادر، واجتناب التكفير أو التبديع أو الإقصاء.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#EDE6D8] p-3.5 space-y-1">
+            <strong class="block text-[#0F4C4C]">سلّم التحقق العلمي (7 مراحل)</strong>
+            <p class="text-[#45504B]">1) مسودة أولية ← 2) تثبيت المعرف الثابت ← 3) تحديد الكتاب والطبعة ← 4) مطابقة الجزء والصفحة المطبوعة ← 5) مراجعة المذهب والعلاقات ← 6) تحكيم خارجي (غير منجز بعد) ← 7) اعتماد النشر.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#EDE6D8] p-3.5 space-y-1">
+            <strong class="block text-[#0F4C4C]">طبيعة البحث في المنصة</strong>
+            <p class="text-[#45504B]">البحث الحالي <strong>بحث محلي حتمي (Local Search)</strong> يطابق الكلمات داخل نصوص البطاقات الـ 20 المضمّنة في المتصفح فقط، وليس نظام RAG أو ذكاءً اصطناعياً توليدياً متصلاً بالإنترنت.</p>
+          </div>
+        </div>
+      </div>
+
       <!-- Clause 7: Interactive 3-Member Committee Approval Simulator -->
       <div class="bg-white rounded-2xl border border-[#E7E0D2] p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -723,11 +745,11 @@
       <div class="bg-white rounded-2xl border border-[#E7E0D2] p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-semibold text-[#8A5D12] block mb-0.5">بيانات دليل اللجنة العلمية (مدمجة مباشرة داخل المنصة)</span>
+            <span class="text-xs font-semibold text-[#8A5D12] block mb-0.5">معيار التحقق v1.1 (محلي — بانتظار التحكيم المؤسسي الخارجي)</span>
             <h3 class="font-amiri text-2xl font-bold text-[#0F4C4C]">ورقة عمل التدقيق والمراجعة (20 / 20)</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span id="audit-signed-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5]">توقيعات محلية: 0 / 20</span>
+            <span id="audit-signed-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5]">علامات مراجعة شخصية (محلية فقط — ليست توقيع لجنة): 0 / 20</span>
             <button type="button" id="export-audit-csv" class="px-3 py-1.5 rounded-lg bg-[#0F4C4C] text-white text-xs font-medium hover:opacity-90">تصدير CSV للجنة</button>
           </div>
         </div>
@@ -1974,6 +1996,188 @@
       }
     }
 
+    const VERIFIED_SOURCE_LINKS = {
+  "abu-hanifa": [
+    {
+      "title": "الفقه الأكبر",
+      "edition": "مكتبة الفرقان، 1419 هـ",
+      "url": "https://shamela.ws/book/6388"
+    }
+  ],
+  "abu-yusuf": [
+    {
+      "title": "الخراج",
+      "edition": "المكتبة الأزهرية للتراث",
+      "url": "https://shamela.ws/book/26333"
+    }
+  ],
+  "sarakhsi": [
+    {
+      "title": "المبسوط (30 جزءاً)",
+      "edition": "مطبعة السعادة / دار المعرفة",
+      "url": "https://shamela.ws/book/5423"
+    }
+  ],
+  "ibn-abidin": [
+    {
+      "title": "حاشية رد المحتار على الدر المختار",
+      "edition": "مصطفى البابي الحلبي، ط 2 (1966م)",
+      "url": "https://shamela.ws/book/21613"
+    },
+    {
+      "title": "تكملة رد المحتار (قرة عيون الأخيار)",
+      "edition": "دار الفكر، بيروت (1995م)",
+      "url": "https://shamela.ws/book/918"
+    }
+  ],
+  "zarqa": [],
+  "malik": [
+    {
+      "title": "موطأ مالك (رواية يحيى - ت الأعظمي)",
+      "edition": "مؤسسة زايد، 1425 هـ",
+      "url": "https://shamela.ws/book/28107"
+    },
+    {
+      "title": "موطأ مالك (ت محمد فؤاد عبد الباقي)",
+      "edition": "المكتبة الشاملة",
+      "url": "https://shamela.ws/book/1699"
+    }
+  ],
+  "ibn-rushd-jadd": [
+    {
+      "title": "المقدمات الممهدات",
+      "edition": "دار الغرب الإسلامي، ت محمد حجي (1988م)",
+      "url": "https://shamela.ws/book/21735"
+    }
+  ],
+  "shatibi": [
+    {
+      "title": "الموافقات في أصول الشريعة",
+      "edition": "دار ابن عفان، ت مشهور آل سلمان (1997م)",
+      "url": "https://shamela.ws/book/11435"
+    }
+  ],
+  "ibn-ashur": [
+    {
+      "title": "التحرير والتنوير (30 جزءاً)",
+      "edition": "الدار التونسية للنشر (1984م)",
+      "url": "https://shamela.ws/book/9776"
+    },
+    {
+      "title": "مقاصد الشريعة الإسلامية",
+      "edition": "وزارة الأوقاف، قطر، ت ابن الخوجة (2004م)",
+      "url": "https://shamela.ws/book/17094"
+    }
+  ],
+  "ibn-badis": [
+    {
+      "title": "آثار ابن باديس (4 أجزاء)",
+      "edition": "الشركة الجزائرية، إعداد عمار الطالبي (1968م)",
+      "url": "https://shamela.ws/book/9140"
+    },
+    {
+      "title": "تفسير ابن باديس: مجالس التذكير",
+      "edition": "دار الكتب العلمية، بيروت (1995م)",
+      "url": "https://shamela.ws/book/9532"
+    }
+  ],
+  "shafii": [
+    {
+      "title": "الأم",
+      "edition": "دار الفكر، بيروت، ط 2 (1983م)",
+      "url": "https://shamela.ws/book/1655"
+    },
+    {
+      "title": "الرسالة",
+      "edition": "مصطفى البابي الحلبي، ت أحمد شاكر (1938م)",
+      "url": "https://shamela.ws/book/8180"
+    }
+  ],
+  "ghazali": [
+    {
+      "title": "إحياء علوم الدين",
+      "edition": "دار المعرفة، بيروت (4 أجزاء)",
+      "url": "https://shamela.ws/book/9472"
+    },
+    {
+      "title": "المستصفى من علم الأصول",
+      "edition": "دار الكتب العلمية (1993م)",
+      "url": "https://shamela.ws/book/5459"
+    }
+  ],
+  "nawawi": [
+    {
+      "title": "المجموع شرح المهذب",
+      "edition": "الطباعة المنيرية، القاهرة",
+      "url": "https://shamela.ws/book/2186"
+    }
+  ],
+  "suyuti": [
+    {
+      "title": "الإتقان في علوم القرآن",
+      "edition": "الهيئة المصرية العامة للكتاب، ت محمد أبو الفضل إبراهيم",
+      "url": "https://shamela.ws/book/11728"
+    }
+  ],
+  "zuhayli": [
+    {
+      "title": "الفقه الإسلامي وأدلته (11 جزءاً)",
+      "edition": "دار الفكر، دمشق، ط 4 المنقحة",
+      "url": "https://shamela.ws/book/384"
+    }
+  ],
+  "ahmad": [
+    {
+      "title": "مسند الإمام أحمد بن حنبل",
+      "edition": "مؤسسة الرسالة، ت شعيب الأرنؤوط (2001م)",
+      "url": "https://shamela.ws/book/25794"
+    }
+  ],
+  "ibn-qudama": [
+    {
+      "title": "المغني لابن قدامة",
+      "edition": "دار عالم الكتب، ت التركي والحلو (1997م)",
+      "url": "https://shamela.ws/book/6910"
+    },
+    {
+      "title": "المغني (ط مكتبة القاهرة)",
+      "edition": "مكتبة القاهرة (1968م)",
+      "url": "https://shamela.ws/book/8463"
+    }
+  ],
+  "ibn-rajab": [
+    {
+      "title": "جامع العلوم والحكم (ت الأرنؤوط)",
+      "edition": "مؤسسة الرسالة، ط 7 (1997م)",
+      "url": "https://shamela.ws/book/4268"
+    },
+    {
+      "title": "جامع العلوم والحكم (ت أبي النور)",
+      "edition": "دار السلام، القاهرة، ط 2 (2004م)",
+      "url": "https://shamela.ws/book/10443"
+    }
+  ],
+  "buhuti": [
+    {
+      "title": "كشاف القناع عن متن الإقناع",
+      "edition": "وزارة العدل السعودية (15 جزءاً)",
+      "url": "https://shamela.ws/book/622"
+    },
+    {
+      "title": "كشاف القناع (ت مصيلحي)",
+      "edition": "مكتبة النصر الحديثة بالرياض",
+      "url": "https://shamela.ws/book/21642"
+    }
+  ],
+  "saadi": [
+    {
+      "title": "تيسير الكريم الرحمن (تفسير السعدي)",
+      "edition": "مؤسسة الرسالة، ت عبد الرحمن اللويحق",
+      "url": "https://shamela.ws/book/42"
+    }
+  ]
+};
+
     function openModal(id) {
       const s = SCHOLARS.find(item => item.id === id);
       if (!s) return;
@@ -2042,11 +2246,26 @@
             ${s.endorsement ? `<div class="pt-2 border-t border-[#F0EAE0] text-[#45504B]"><strong>تزكية المؤسسات والعلماء:</strong> ${s.endorsement}</div>` : ''}
           </div>
 
-          <div data-mpanel="books" class="modal-panel-content hidden rounded-xl border border-[#E7E0D2] p-4 space-y-2.5 text-xs">
-            ${s.books.map(b => {
-              const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(b.title + ' ' + s.shortName + ' طبعة محققة');
-              return `<div class="p-2.5 rounded-lg bg-[#FAF8F3] border border-[#EDE6D8] flex flex-wrap items-center justify-between gap-2"><div><strong class="text-[#1E2421] block">${b.title}</strong><span class="text-[#5A6560]">${b.note}</span></div><a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-[#C3DCD9] text-[#0F4C4C] hover:bg-[#E9F2F1] text-[11px] font-medium shrink-0 transition">ابحث عن النسخة المحققة ↗</a></div>`;
-            }).join('')}
+          <div data-mpanel="books" class="modal-panel-content hidden rounded-xl border border-[#E7E0D2] p-4 space-y-3 text-xs">
+            ${(() => {
+              const vlinks = VERIFIED_SOURCE_LINKS[s.id] || [];
+              if (vlinks.length) {
+                return `<div class="rounded-xl bg-[#EBF5F1] border border-[#C3E2D5] p-3 space-y-2">
+                  <strong class="block text-[#125846]">روابط مباشرة للمصادر الأصلية الموثّقة (المكتبة الشاملة):</strong>
+                  <div class="flex flex-col gap-1.5">
+                    ${vlinks.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-[#C3E2D5] text-[#0F4C4C] hover:bg-[#F4FAF7] transition"><div><strong class="block">${l.title}</strong><span class="text-[11px] text-[#5A6560]">${l.edition}</span></div><span class="text-[11px] font-bold shrink-0">اقرأ في الشاملة ↗</span></a>`).join('')}
+                  </div>
+                </div>`;
+              }
+              return `<div class="rounded-xl bg-[#FBF6EC] border border-[#EDD7AD] p-3 text-[#5B4520]"><strong>ملاحظة التوثيق:</strong> المؤلفات المعاصرة لهذا العالم محمية بحقوق النشر وغير متاحة نصاً كاملاً في المكتبة الشاملة؛ يُرجع إلى الطبعة الورقية المعتمدة.</div>`;
+            })()}
+            <div class="space-y-2">
+              <strong class="block text-[#0F4C4C]">قائمة المؤلفات التعريفية:</strong>
+              ${s.books.map(b => {
+                const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(b.title + ' ' + s.shortName + ' طبعة محققة');
+                return `<div class="p-2.5 rounded-lg bg-[#FAF8F3] border border-[#EDE6D8] flex flex-wrap items-center justify-between gap-2"><div><strong class="text-[#1E2421] block">${b.title}</strong><span class="text-[#5A6560]">${b.note}</span></div><a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-[#C3DCD9] text-[#0F4C4C] hover:bg-[#E9F2F1] text-[11px] font-medium shrink-0 transition">ابحث عن طبعات أخرى ↗</a></div>`;
+              }).join('')}
+            </div>
           </div>
 
           <div data-mpanel="shield" class="modal-panel-content hidden space-y-3 text-xs sm:text-sm">
@@ -2060,7 +2279,7 @@
                   <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5]">بانتظار تدقيق الجزء والصفحة</span>
                 </div>
                 <p class="text-[#35403B] leading-relaxed">${s.principle.summary}</p>
-                <span class="text-[11px] text-[#8A5D12] block mt-1">المصدر: ${s.principle.source}</span>
+                <span class="text-[11px] text-[#8A5D12] block mt-1">المصدر: ${s.principle.source}${(VERIFIED_SOURCE_LINKS[s.id] && VERIFIED_SOURCE_LINKS[s.id][0]) ? ` — <a href="${VERIFIED_SOURCE_LINKS[s.id][0].url}" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#0F4C4C]">فتح المصدر في الشاملة ↗</a>` : ''}</span>
               </div>
               <div class="pt-3 border-t border-[#F0EAE0] grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                 <div class="rounded-lg bg-[#FAF8F3] border border-[#EDE6D8] p-2.5">
@@ -2219,7 +2438,7 @@
         });
       });
 
-      // RAG form
+      // Local deterministic search form (not connected RAG/LLM)
       document.getElementById('rag-form').addEventListener('submit', e => { e.preventDefault(); runRagSearch(document.getElementById('rag-input').value); });
       document.querySelectorAll('.rag-pill').forEach(p => p.addEventListener('click', () => {
         const kw = p.textContent.trim();
@@ -2833,7 +3052,7 @@
     function renderCommitteeAudit() {
       const tbody = document.getElementById('committee-audit-tbody');
       const badge = document.getElementById('audit-signed-badge');
-      if (badge) badge.textContent = `توقيعات محلية: ${__auditSigned.length} / ${SCHOLARS.length}`;
+      if (badge) badge.textContent = `علامات مراجعة شخصية (محلية فقط — ليست توقيع لجنة): ${__auditSigned.length} / ${SCHOLARS.length}`;
       if (!tbody) return;
 
       const list = SCHOLARS.filter((s) => {
@@ -2859,7 +3078,7 @@
             <td class="p-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${MADHHAB_CLASSES[s.madhhab]}">${escapeHtml(s.madhhab)}</span></td>
             <td class="p-2.5 text-[#37423C] leading-relaxed">${escapeHtml(s.principle.source)}</td>
             <td class="p-2.5"><span class="inline-block px-2 py-1 rounded-lg border text-[10px] leading-snug ${statusClass}">${escapeHtml(info.note)}</span></td>
-            <td class="p-2.5 text-center"><input type="checkbox" data-audit-sign="${s.id}" ${checked} class="w-4 h-4 accent-[#0F4C4C] cursor-pointer" aria-label="توقيع مراجعة ${escapeHtml(s.shortName)}" /></td>
+            <td class="p-2.5 text-center"><input type="checkbox" data-audit-sign="${s.id}" ${checked} class="w-4 h-4 accent-[#0F4C4C] cursor-pointer" aria-label="علامة مراجعة شخصية محلية لـ ${escapeHtml(s.shortName)}" /></td>
           </tr>
         `;
       }).join('');
@@ -2914,7 +3133,7 @@
         }
         saveAuditSigned();
         const badge = document.getElementById('audit-signed-badge');
-        if (badge) badge.textContent = `توقيعات محلية: ${__auditSigned.length} / ${SCHOLARS.length}`;
+        if (badge) badge.textContent = `علامات مراجعة شخصية (محلية فقط — ليست توقيع لجنة): ${__auditSigned.length} / ${SCHOLARS.length}`;
       }
     });
 

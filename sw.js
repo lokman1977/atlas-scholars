@@ -1,6 +1,6 @@
-const CACHE_NAME = 'atlas-scholars-v1.0';
+const CACHE_NAME = 'atlas-scholars-v1.1';
 const CORE_ASSETS = [
-  './index.html',
+  './atlas_scholars.html',
   './manifest.json',
   './atlas_icon.svg',
   './atlas_schema_v1.json'
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
         }
         return res;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => caches.match('./atlas_scholars.html'));
     })
   );
 });
