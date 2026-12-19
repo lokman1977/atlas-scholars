@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0.0",
+  "project": "أطلس العلماء الوسطيين — قاعدة البيانات المرجعية",
+  "principles": {
+    "no_numeric_ratings": true,
+    "descriptive_tagging_only": true,
+    "anti_hallucination_rag_required": true,
+    "collective_committee_approval_min": 3
+  },
+  "entities": {
+    "scholar": {
+      "required_fields": [
+        "id",
+        "full_name",
+        "short_name",
+        "madhhab",
+        "era",
+        "death_year_hijri",
+        "city_region",
+        "rank_in_school",
+        "spotlight_summary",
+        "human_worldly_otherworldly_bridge",
+        "matrix_tags",
+        "lineage",
+        "verified_sources",
+        "editorial_status"
+      ],
+      "matrix_axes": [
+        "fiqh_practical",
+        "usul_maqasid",
+        "spiritual_human",
+        "encyclopedic_integration"
+      ],
+      "editorial_workflow_states": [
+        "draft",
+        "submitted_by_researcher",
+        "madhhab_peer_review",
+        "committee_approved",
+        "published",
+        "needs_correction"
+      ]
+    },
+    "verified_source_citation": {
+      "required_fields": [
+        "source_id",
+        "scholar_or_council_id",
+        "book_title",
+        "editor_muhaqqiq",
+        "publisher",
+        "edition",
+        "volume",
+        "page",
+        "digital_url",
+        "verification_status"
+      ],
+      "verification_statuses": [
+        "verified_exact",
+        "meaning_needs_context",
+        "unverified_in_index"
+      ]
+    },
+    "fiqh_council": {
+      "required_fields": [
+        "id",
+        "name",
+        "scope",
+        "established_info",
+        "methodology",
+        "core_contemporary_domains",
+        "official_archive_note"
+      ]
+    },
+    "audit_changelog_entry": {
+      "required_fields": [
+        "entry_id",
+        "target_id",
+        "version",
+        "reviewed_by_role",
+        "change_summary",
+        "source_reference",
+        "updated_at"
+      ]
+    }
+  },
+  "sample_fiqh_councils": [
+    {
+      "id": "iifa-jeddah",
+      "name": "مجمع الفقه الإسلامي الدولي",
+      "scope": "دولي — تابع لمنظمة التعاون الإسلامي",
+      "established_info": "تأسس بقرار مؤتمر القمة الإسلامي الثالث لتمثيل علماء الأمة في الاجتهاد الجماعي.",
+      "methodology": "الاجتهاد الجماعي المقارن بين المذاهب الفقهية المعتمدة مع الاستعانة بخبراء الطب والاقتصاد والقانون.",
+      "core_contemporary_domains": [
+        "المعاملات المالية والمصارف الإسلامية",
+        "التقنيات الطبية الحديثة والتلقيح الصناعي",
+        "حقوق الملكية الفكرية",
+        "النوازل المعاصرة والاقتصاد الرقمي"
+      ],
+      "official_archive_note": "تُعتمد قرارات المجمع من أرشيفه الرسمي بعد ذكر رقم القرار والدورة."
+    },
+    {
+      "id": "mwl-council",
+      "name": "المجمع الفقهي الإسلامي (رابطة العالم الإسلامي)",
+      "scope": "دولي — مكة المكرمة",
+      "established_info": "هيئة علمية مستقلة تضم نخبة من فقهاء المذاهب والعلماء المتخصصين.",
+      "methodology": "بحث المسائل المستجدة عبر أوراق عمل علمية محكّمة يصدر بعدها قرار جماعي مسبّب.",
+      "core_contemporary_domains": [
+        "النوازل الطبية والعضوية",
+        "التأمين التكافلي والتجاري",
+        "فقه الأقليات والقضايا الأسرية المستجدة"
+      ],
+      "official_archive_note": "يُشترط توثيق رقم الدورة ونص القرار الكامل دون اجتزاء."
+    },
+    {
+      "id": "ecfr-council",
+      "name": "المجلس الأوروبي للإفتاء والبحوث",
+      "scope": "إقليمي — فقه الجاليات والأقليات المسلمة",
+      "established_info": "مؤسسة علمية جماعية تهدف لضبط الفتوى للمسلمين في المجتمعات غير المسلمة.",
+      "methodology": "فقه المآلات والموازنات والمقاصد في إطار المذاهب الأربعة مع احترام قوانين المواطنة.",
+      "core_contemporary_domains": [
+        "فقه المواطنة والتعايش",
+        "نوازل الأسرة والميراث في بلاد الغرب",
+        "المعاملات المالية في البيئات غير الإسلامية"
+      ],
+      "official_archive_note": "تُربط القرارات بظرفها المكاني وبيان الضوابط والشروط الاستثنائية."
+    },
+    {
+      "id": "algeria-hci",
+      "name": "المجلس الإسلامي الأعلى (الجزائر)",
+      "scope": "وطني — مرجعية وسطية ومالكية",
+      "established_info": "هيئة استشارية علمية دستورية في الجزائر تعنى بتأصيل المرجعية الدينية الوطنية المعتدلة.",
+      "methodology": "ترسيخ الوسطية المالكية والانفتاح الحضاري ومواجهة التطرف والفوضى الإفتائية.",
+      "core_contemporary_domains": [
+        "الأسرة والمجتمع الجزائري",
+        "الأمن الفكري والوسطية",
+        "القضايا الأخلاقية والمعاصرة"
+      ],
+      "official_archive_note": "يُرجع إلى البيانات والتوصيات الرسمية المنشورة عن المجلس ولجانه العلمية."
+    }
+  ],
+  "sample_citation_record": {
+    "source_id": "src-ibn-ashur-maqasid-01",
+    "scholar_or_council_id": "ibn-ashur",
+    "book_title": "مقاصد الشريعة الإسلامية",
+    "editor_muhaqqiq": "يُستكمل من الطبعة المحقّقة المعتمدة قبل النشر",
+    "publisher": "دار النشر المعتمدة (قيد التوثيق)",
+    "edition": "",
+    "volume": "",
+    "page": "",
+    "digital_url": "",
+    "verification_status": "meaning_needs_context"
+  }
+}

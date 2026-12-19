@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أطلس العلماء الوسطيين — الموقع الموحّد ومنهج البحث بالاحتياج</title>
+  <meta name="theme-color" content="#0F4C4C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="أطلس العلماء" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./atlas_icon.svg" />
+  <link rel="apple-touch-icon" href="./atlas_icon.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-parchment: #FAF8F3;
+      --surface: #FFFFFF;
+      --border-warm: #E7E0D2;
+      --emerald-deep: #0F4C4C;
+      --emerald-mid: #176666;
+      --gold-antique: #B48738;
+      --ink: #1E2421;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-parchment);
+      color: var(--ink);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(180, 135, 56, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(15, 76, 76, 0.05) 0%, transparent 45%);
+    }
+
+    .font-amiri { font-family: 'Amiri', serif; }
+
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -10px rgba(15, 76, 76, 0.14);
+      border-color: #CFC3AC;
+    }
+
+    .madhhab-hanafi { background-color: #EEF3FA; color: #1E4474; border-color: #C9DAF0; }
+    .madhhab-maliki { background-color: #EBF5F1; color: #125846; border-color: #C3E2D5; }
+    .madhhab-shafii { background-color: #FBF3E4; color: #8A5D12; border-color: #EDD7AD; }
+    .madhhab-hanbali { background-color: #F6EEF5; color: #672D61; border-color: #E3C9E0; }
+
+    .modal-backdrop {
+      background-color: rgba(18, 28, 26, 0.56);
+      backdrop-filter: blur(4px);
+    }
+
+    .tab-active {
+      background-color: var(--emerald-deep);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 76, 76, 0.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+
+    .pattern-border {
+      background-image: linear-gradient(90deg, rgba(180,135,56,0.4), rgba(15,76,76,0.45), rgba(180,135,56,0.4));
+      height: 3px;
+    }
+
+    /* Comfortable Reading Modes (Sepia & Dark) */
+    body.theme-sepia {
+      --bg-parchment: #F3EAD8;
+      --surface: #FAF4E8;
+      --border-warm: #DACCB0;
+      --ink: #2C2416;
+      background-color: #F3EAD8 !important;
+      color: #2C2416 !important;
+      background-image: none !important;
+    }
+    body.theme-sepia header,
+    body.theme-sepia footer,
+    body.theme-sepia .bg-white {
+      background-color: #FAF4E8 !important;
+      border-color: #DACCB0 !important;
+    }
+
+    body.theme-dark {
+      --bg-parchment: #121A19;
+      --surface: #1B2624;
+      --border-warm: #2E3F3C;
+      --ink: #E8EFEA;
+      background-color: #121A19 !important;
+      color: #E8EFEA !important;
+      background-image: none !important;
+    }
+    body.theme-dark header,
+    body.theme-dark footer,
+    body.theme-dark .bg-white {
+      background-color: #1B2624 !important;
+      border-color: #2E3F3C !important;
+      color: #E8EFEA !important;
+    }
+    body.theme-dark .bg-\[\#FAF8F3\] {
+      background-color: #151E1D !important;
+      border-color: #2E3F3C !important;
+      color: #D7E2DC !important;
+    }
+    body.theme-dark .text-\[\#5A6560\],
+    body.theme-dark .text-\[\#45504B\],
+    body.theme-dark .text-\[\#4E5A54\],
+    body.theme-dark .text-\[\#6B7570\] {
+      color: #A8BAB2 !important;
+    }
+    body.theme-dark .text-\[\#0F4C4C\],
+    body.theme-dark .text-\[\#1E2421\],
+    body.theme-dark .text-\[\#1A2E2B\] {
+      color: #E5F0EC !important;
+    }
+    body.theme-dark input,
+    body.theme-dark select,
+    body.theme-dark textarea {
+      background-color: #121A19 !important;
+      color: #E8EFEA !important;
+      border-color: #354A46 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="pattern-border w-full"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E7E0D2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#0F4C4C] text-[#F8F1E1] flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 data-i18n="app_title" class="font-amiri text-xl sm:text-2xl font-bold text-[#0F4C4C] leading-tight">أطلس العلماء الوسطيين</h1>
+          <p data-i18n="app_subtitle" class="text-[11px] sm:text-xs text-[#5A6560]">خريطة الـ 20 عالماً عبر المذاهب الأربعة ومنهج البحث بالاحتياج</p>
+        </div>
+      </div>
+
+      <!-- Unified 4-Tab Nav -->
+      <nav class="flex flex-wrap items-center gap-1 bg-[#F4F0E6] p-1 rounded-xl border border-[#E7E0D2]" aria-label="التنقل الرئيسي">
+        <button id="tab-guide" type="button" class="nav-tab tab-active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+          <i data-lucide="route" class="w-4 h-4"></i>
+          <span data-i18n="nav_guide">دليل البحث والفتوى</span>
+        </button>
+        <button id="tab-atlas" type="button" class="nav-tab text-[#48544E] hover:text-[#0F4C4C] flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span data-i18n="nav_atlas">الأطلس (20)</span>
+        </button>
+        <button id="tab-timeline" type="button" class="nav-tab text-[#48544E] hover:text-[#0F4C4C] flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+          <i data-lucide="history" class="w-4 h-4"></i>
+          <span data-i18n="nav_timeline">الخريطة الزمنية</span>
+        </button>
+        <button id="tab-councils" type="button" class="nav-tab text-[#48544E] hover:text-[#0F4C4C] flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+          <i data-lucide="landmark" class="w-4 h-4"></i>
+          <span data-i18n="nav_councils">المجامع والنوازل</span>
+        </button>
+        <button id="tab-charter" type="button" class="nav-tab text-[#48544E] hover:text-[#0F4C4C] flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span data-i18n="nav_charter">الميثاق</span>
+        </button>
+      </nav>
+
+      <!-- Trilingual Switcher: AR | FR | EN -->
+      <div class="inline-flex items-center bg-[#FAF8F3] border border-[#DDD5C5] rounded-xl p-0.5 text-xs font-semibold shrink-0" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" class="lang-btn px-2.5 py-1 rounded-lg transition bg-[#0F4C4C] text-white">ع</button>
+        <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1 rounded-lg transition text-[#48544E] hover:text-[#0F4C4C]">FR</button>
+        <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg transition text-[#48544E] hover:text-[#0F4C4C]">EN</button>
+      </div>
+
+      <!-- Accessibility: Font Size & Reading Theme -->
+      <div class="inline-flex items-center gap-1 bg-[#FAF8F3] border border-[#DDD5C5] rounded-xl p-0.5 text-xs shrink-0" aria-label="إعدادات القراءة">
+        <button id="font-dec" type="button" title="تصغير الخط" class="px-2 py-1 rounded-lg text-[#48544E] hover:bg-white font-bold transition">A-</button>
+        <button id="font-inc" type="button" title="تكبير الخط" class="px-2 py-1 rounded-lg text-[#48544E] hover:bg-white font-bold transition">A+</button>
+        <button id="theme-cycle" type="button" title="تبديل نمط القراءة (فاتح/دافئ/ليلي)" class="px-2 py-1 rounded-lg text-[#0F4C4C] hover:bg-white transition flex items-center gap-1">
+          <i data-lucide="sun-moon" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- VIEW 1: GUIDED FATWA & SCHOLAR SEARCH METHODOLOGY -->
+    <section id="view-guide" class="space-y-6 animate-fade">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-[#0F4C4C] text-white p-6 sm:p-8 relative overflow-hidden shadow-sm">
+        <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full border-[28px] border-white/5 pointer-events-none"></div>
+        <div class="absolute left-12 top-6 w-28 h-28 rounded-full border-[12px] border-[#B48738]/20 pointer-events-none"></div>
+        <div class="relative max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#F1D599] bg-white/10 px-3 py-1 rounded-full mb-3">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            منهجية البحث الذكي: من نوع المسألة إلى العالم الأرسخ
+          </span>
+          <h2 data-i18n="hero_title" class="font-amiri text-2xl sm:text-4xl font-bold mb-2.5 leading-snug">ممن تأخذ فتواك؟ ابحث بالاحتياج والمنهج لا بالشهرة</h2>
+          <p class="text-sm sm:text-base text-white/85 leading-relaxed">
+            بدلاً من البحث العشوائي أو الوثوق بتوليدات الذكاء الاصطناعي، حدّد <strong class="text-[#F8E2B3]">نوع المسألة</strong> و<strong class="text-[#F8E2B3]">المذهب</strong> و<strong class="text-[#F8E2B3]">الحقبة</strong> لتصلك المنصة بالعلماء الراسخين المختصّين فعلاً في هذا الباب ومصادرهم المحقّقة.
+          </p>
+        </div>
+        <div class="relative mt-5 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2 flex items-center gap-2">
+            <span class="text-[#F1D599] font-bold">20</span>
+            <span data-i18n="stat_scholars" class="text-white/85">عالماً (5 لكل مذهب)</span>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2 flex items-center gap-2">
+            <span class="text-[#F1D599] font-bold">4</span>
+            <span data-i18n="stat_axes" class="text-white/85">محاور لمصفوفة التميز</span>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2 flex items-center gap-2">
+            <span class="text-[#F1D599] font-bold" id="stat-books-hero">0</span>
+            <span data-i18n="stat_refs" class="text-white/85">مرجعاً ومصدراً موثّقاً</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Guided Fatwa Matcher -->
+      <div class="bg-white rounded-2xl border border-[#E7E0D2] p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 data-i18n="step1_title" class="font-amiri text-2xl font-bold text-[#0F4C4C]">الخطوة 1: محدّد نوع الفتوى والمجال</h3>
+            <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-[#8A5D12] font-semibold ml-1">ماذا يشغلك اليوم؟</span>
+              <button type="button" data-intent="trade" class="intent-chip px-2.5 py-1 rounded-lg bg-[#FAF8F3] border border-[#DDD5C5] hover:border-[#0F4C4C] text-[#35403B] transition">معاملة تجارية أو عقد مالي</button>
+              <button type="button" data-intent="family" class="intent-chip px-2.5 py-1 rounded-lg bg-[#FAF8F3] border border-[#DDD5C5] hover:border-[#0F4C4C] text-[#35403B] transition">خلاف أو مسألة أسرية</button>
+              <button type="button" data-intent="heart" class="intent-chip px-2.5 py-1 rounded-lg bg-[#FAF8F3] border border-[#DDD5C5] hover:border-[#0F4C4C] text-[#35403B] transition">طمأنينة وتزكية وتوبة</button>
+              <button type="button" data-intent="diff" class="intent-chip px-2.5 py-1 rounded-lg bg-[#FAF8F3] border border-[#DDD5C5] hover:border-[#0F4C4C] text-[#35403B] transition">تعارض قولين لمذهبين</button>
+              <button type="button" data-intent="modern" class="intent-chip px-2.5 py-1 rounded-lg bg-[#FBF6EC] border border-[#EDD7AD] hover:border-[#B48738] text-[#6E490C] transition">نازلة عصرية (بنك/طب/رقمي)</button>
+            </div>
+            <p class="text-xs sm:text-sm text-[#5A6560]">اختر المجال الأقرب لسؤالك، وسيتولّى الأطلس ترشيح العلماء الأرسخ فيه حسب المنهج والمصادر.</p>
+          </div>
+          <button id="guide-reset" type="button" class="text-xs text-[#6B7570] hover:text-[#0F4C4C] flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-[#F4F0E6] transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>إعادة ضبط</span>
+          </button>
+        </div>
+
+        <!-- 3-step Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-[#FAF8F3] border border-[#E7E0D2] p-3.5">
+            <label for="guide-fatwa-type" class="block text-xs font-semibold text-[#0F4C4C] mb-1.5">1. نوع الفتوى / مجال السؤال</label>
+            <select id="guide-fatwa-type" class="w-full px-3 py-2.5 rounded-lg border border-[#DDD5C5] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F4C4C]/25">
+              <option value="all">جميع أنواع الفتاوى والمسائل</option>
+              <option value="transactions">معاملات مالية واقتصاد وعقود</option>
+              <option value="family">أسرة وأحوال شخصية واجتماع</option>
+              <option value="governance">قضاء وسياسة شرعية وإدارة دولة</option>
+              <option value="maqasid">مقاصد الشريعة ونوازل العصر</option>
+              <option value="ethics">تزكية النفس والتربية الأخلاقية</option>
+              <option value="comparative">فقه مقارن وخلاف بين المذاهب</option>
+              <option value="usul">أصول الفقه وضبط الاستدلال</option>
+              <option value="hadith">حديث وأثر وتحقيق متون</option>
+            </select>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF8F3] border border-[#E7E0D2] p-3.5">
+            <label for="guide-madhhab" class="block text-xs font-semibold text-[#0F4C4C] mb-1.5">2. المذهب الفقهي المفضّل</label>
+            <select id="guide-madhhab" class="w-full px-3 py-2.5 rounded-lg border border-[#DDD5C5] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F4C4C]/25">
+              <option value="all">جميع المذاهب الأربعة (مقارن)</option>
+              <option value="الحنفي">المذهب الحنفي</option>
+              <option value="المالكي">المذهب المالكي</option>
+              <option value="الشافعي">المذهب الشافعي</option>
+              <option value="الحنبلي">المذهب الحنبلي</option>
+            </select>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF8F3] border border-[#E7E0D2] p-3.5">
+            <label for="guide-era" class="block text-xs font-semibold text-[#0F4C4C] mb-1.5">3. الطبقة الزمنية المطلوبة</label>
+            <select id="guide-era" class="w-full px-3 py-2.5 rounded-lg border border-[#DDD5C5] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F4C4C]/25">
+              <option value="all">جميع العصور (تأسيس، تحقيق، معاصر)</option>
+              <option value="founding">السلف وعصر التأسيس (ق 2–3 هـ)</option>
+              <option value="synthesis">المحققون والمتأخرون (ق 5–13 هـ)</option>
+              <option value="modern">المحدثون والمعاصرون (ق 14–15 هـ)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick Need Chips -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-[#6B7570]">احتياجات شائعة:</span>
+          <button type="button" data-quick-type="transactions" data-quick-era="modern" class="quick-need px-3 py-1 rounded-full bg-[#F4F0E6] text-[#35403B] hover:bg-[#E9F2F1] hover:text-[#0F4C4C] transition">معاملات مالية معاصرة</button>
+          <button type="button" data-quick-type="family" data-quick-madhhab="المالكي" class="quick-need px-3 py-1 rounded-full bg-[#F4F0E6] text-[#35403B] hover:bg-[#E9F2F1] hover:text-[#0F4C4C] transition">فقه الأسرة (مالكي)</button>
+          <button type="button" data-quick-type="ethics" class="quick-need px-3 py-1 rounded-full bg-[#F4F0E6] text-[#35403B] hover:bg-[#E9F2F1] hover:text-[#0F4C4C] transition">الجمع بين الفقه والتزكية</button>
+          <button type="button" data-quick-type="comparative" class="quick-need px-3 py-1 rounded-full bg-[#F4F0E6] text-[#35403B] hover:bg-[#E9F2F1] hover:text-[#0F4C4C] transition">خلاف عالٍ وفقه مقارن</button>
+          <button type="button" data-quick-type="governance" class="quick-need px-3 py-1 rounded-full bg-[#F4F0E6] text-[#35403B] hover:bg-[#E9F2F1] hover:text-[#0F4C4C] transition">قضاء وسياسة شرعية</button>
+        </div>
+
+        <!-- Shari'ah Methodological Safeguard -->
+        <div class="rounded-xl bg-[#FBF6EC] border border-[#EDD7AD] p-3.5 text-xs text-[#5E4720] leading-relaxed flex items-start gap-2.5">
+          <i data-lucide="scale" class="w-4 h-4 text-[#8A5D12] shrink-0 mt-0.5"></i>
+          <div>
+            <strong class="text-[#6E490C]">ضابط شرعي مهم قبل الأخذ بالفتوى:</strong>
+            الثوابت القطعية والمجمع عليها لا تتغير بتغير الزمان؛ وإنما يسوغ الخلاف في المسائل الاجتهادية الظنية. كما يُنبَّه على تجنّب <strong>تتبّع الرخص</strong> بجمع أسهل الأقوال من كل مذهب لغير حاجة شرعية، وأن الفتوى تبيان غير ملزم وتختلف عن حكم القاضي.
+          </div>
+        </div>
+
+        <!-- Matched Results -->
+        <div class="pt-4 border-t border-[#F0EAE0] space-y-3">
+          <div class="flex items-center justify-between text-xs sm:text-sm text-[#5A6560]">
+            <span id="guide-summary">العلماء الأنسب حسب المعايير المختارة</span>
+            <span class="text-[#125846] font-medium flex items-center gap-1"><i data-lucide="check-check" class="w-4 h-4"></i>ترتيب بالتخصص لا بالنجوم</span>
+          </div>
+          <div id="guide-results" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- Anti-Hallucination Quote / Fatwa Verification Checker -->
+      <div class="bg-white rounded-2xl border border-[#E7E0D2] p-5 sm:p-7 shadow-sm space-y-4">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#8A5D12] bg-[#FBF6EC] border border-[#EDD7AD] px-3 py-1 rounded-full mb-2">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            الخطوة 2: مدقق نسبة الفتاوى والمقولات (ضد هلوسات الذكاء الاصطناعي)
+          </span>
+          <h3 data-i18n="step2_title" class="font-amiri text-2xl font-bold text-[#0F4C4C] mb-1">تحقق من صحة نسبة المبدأ أو الفتوى قبل العمل بها</h3>
+          <p class="text-xs sm:text-sm text-[#5A6560] mb-4">يبحث المدقق حصرياً داخل القاعدة الموثقة للعلماء العشرين ويعيد ثلاث حالات بشفافية: <strong>مبدأ مستخلص (بانتظار تدقيق الجزء والصفحة)</strong>، <strong>منقول بالمعنى يحتاج سياقاً</strong>، أو <strong>غير ثابت في المصادر المفهرسة</strong>.</p>
+          <form id="rag-form" class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-[#7D8782] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="rag-input" type="text" placeholder="ابحث عن: العرف، المقاصد، الخراج، التزكية، تغير الفتوى، الأحوال الشخصية..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-[#DDD5C5] bg-[#FAF8F3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F4C4C]/25 text-sm" />
+            </div>
+            <button data-i18n="btn_verify" type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F4C4C] text-white text-sm font-medium hover:bg-[#176666] transition shrink-0">فحص وتوثيق</button>
+          </form>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-[#6B7570]">جرّب:</span>
+            <button type="button" class="rag-pill px-3 py-1 rounded-full bg-[#F4F0E6] text-[#35403B] hover:bg-[#E9F2F1] hover:text-[#0F4C4C] transition">العرف</button>
+            <button type="button" class="rag-pill px-3 py-1 rounded-full bg-[#F4F0E6] text-[#35403B] hover:bg-[#E9F2F1] hover:text-[#0F4C4C] transition">المقاصد</button>
+            <button type="button" class="rag-pill px-3 py-1 rounded-full bg-[#F4F0E6] text-[#35403B] hover:bg-[#E9F2F1] hover:text-[#0F4C4C] transition">الخراج</button>
+            <button type="button" class="rag-pill px-3 py-1 rounded-full bg-[#F4F0E6] text-[#35403B] hover:bg-[#E9F2F1] hover:text-[#0F4C4C] transition">التزكية</button>
+            <button type="button" class="rag-pill px-3 py-1 rounded-full bg-[#EEF3FA] text-[#1E4474] hover:bg-[#DCE7F7] transition">قرض بنكي</button>
+            <button type="button" class="rag-pill px-3 py-1 rounded-full bg-[#EEF3FA] text-[#1E4474] hover:bg-[#DCE7F7] transition">طلاق وحضانة</button>
+            <button type="button" class="rag-pill px-3 py-1 rounded-full bg-[#EEF3FA] text-[#1E4474] hover:bg-[#DCE7F7] transition">قلق واكتئاب</button>
+            <button type="button" class="rag-pill px-3 py-1 rounded-full bg-[#EEF3FA] text-[#1E4474] hover:bg-[#DCE7F7] transition">ضرائب</button>
+            <button type="button" class="rag-pill px-3 py-1 rounded-full bg-[#FBF3E4] text-[#8A5D12] hover:bg-[#F3E2C0] transition">العملات الرقمية</button>
+            <button type="button" class="rag-pill px-3 py-1 rounded-full bg-[#FBF3E4] text-[#8A5D12] hover:bg-[#F3E2C0] transition">ذكاء اصطناعي</button>
+          </div>
+        </div>
+        <div id="rag-results" class="space-y-3 pt-2"></div>
+      </div>
+
+      <!-- Guided Learning Paths (مسارات التعلّم المتدرجة) -->
+      <div class="bg-white rounded-2xl border border-[#E7E0D2] p-5 sm:p-7 shadow-sm space-y-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#0F4C4C] bg-[#E9F2F1] px-3 py-1 rounded-full mb-2">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            للمبتدئ وطالب العلم
+          </span>
+          <h3 class="font-amiri text-2xl font-bold text-[#0F4C4C]">مسارات تعلّم متدرجة عبر العلماء</h3>
+          <p class="text-xs sm:text-sm text-[#5A6560]">اضغط على أي عالم داخل المسار لفتح بطاقته وكتابه الأساسي بالترتيب المقترح.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="rounded-2xl bg-[#FAF8F3] border border-[#EDE6D8] p-4 space-y-2.5">
+            <h4 class="font-semibold text-sm text-[#0F4C4C]">مسار فهم مقاصد الشريعة</h4>
+            <p class="text-[#5A6560]">من التقعيد الأصولي إلى التنزيل الاجتماعي المعاصر:</p>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-chain-open="shatibi" class="text-right px-3 py-2 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#0F4C4C] font-medium transition">1. الشاطبي — الموافقات</button>
+              <button type="button" data-chain-open="ibn-ashur" class="text-right px-3 py-2 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#0F4C4C] font-medium transition">2. الطاهر بن عاشور — مقاصد الشريعة</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#FAF8F3] border border-[#EDE6D8] p-4 space-y-2.5">
+            <h4 class="font-semibold text-sm text-[#0F4C4C]">مسار الفقه المقارن المنضبط</h4>
+            <p class="text-[#5A6560]">فهم الخلاف العالي بأدب وإنصاف عبر العصور:</p>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-chain-open="ibn-qudama" class="text-right px-3 py-2 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#0F4C4C] font-medium transition">1. ابن قدامة — المغني</button>
+              <button type="button" data-chain-open="nawawi" class="text-right px-3 py-2 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#0F4C4C] font-medium transition">2. النووي — المجموع شرح المهذب</button>
+              <button type="button" data-chain-open="zuhayli" class="text-right px-3 py-2 rounded-xl bg-white border border-[#E5DEC9] hover:border-[#0F4C4C] font-medium transition">3. وهبة الزحيلي — الفقه الإسلامي وأدلته</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#FBF6EC] border border-[#EDD7AD] p-4 space-y-2.5">
+            <h4 class="font-semibold text-sm text-[#8A5D12]">مسار التزكية والاطمئنان النفسي</h4>
+            <p class="text-[#6E5324]">ربط العبادات والفقه بصلاح القلب والراحة النفسية:</p>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-chain-open="ghazali" class="text-right px-3 py-2 rounded-xl bg-white border border-[#EAD5AB] hover:border-[#B48738] font-medium transition">1. الغزالي — إحياء علوم الدين</button>
+              <button type="button" data-chain-open="ibn-rajab" class="text-right px-3 py-2 rounded-xl bg-white border border-[#EAD5AB] hover:border-[#B48738] font-medium transition">2. ابن رجب — جامع العلوم والحكم</button>
+              <button type="button" data-chain-open="saadi" class="text-right px-3 py-2 rounded-xl bg-white border border-[#EAD5AB] hover:border-[#B48738] font-medium transition">3. السعدي — الوسائل المفيدة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FULL ATLAS (20 SCHOLARS) -->
+    <section id="view-atlas" class="hidden space-y-6 animate-fade">
+      <div class="bg-white rounded-2xl border border-[#E7E0D2] p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-[#7D8782] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="filter-search" type="text" placeholder="ابحث بالاسم، البلد (الجزائر، تونس، الشام، مصر...)، الكتاب، أو الوسم..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-[#DDD5C5] bg-[#FAF8F3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F4C4C]/25 text-sm" />
+          </div>
+          <select id="filter-era" class="px-3.5 py-2.5 rounded-xl border border-[#DDD5C5] bg-[#FAF8F3] focus:bg-white text-sm min-w-[180px]">
+            <option value="all">جميع الحقب التاريخية</option>
+            <option value="founding">التأسيس (ق 2–3 هـ)</option>
+            <option value="synthesis">التحقيق والمتأخرون (ق 5–13 هـ)</option>
+            <option value="modern">المحدثون والمعاصرون</option>
+          </select>
+          <select id="filter-domain" class="px-3.5 py-2.5 rounded-xl border border-[#DDD5C5] bg-[#FAF8F3] focus:bg-white text-sm min-w-[200px]">
+            <option value="all">جميع مجالات التميز</option>
+            <option value="transactions">المعاملات والاقتصاد</option>
+            <option value="family">الأسرة والاجتماع</option>
+            <option value="governance">القضاء والسياسة الشرعية</option>
+            <option value="maqasid">مقاصد الشريعة والنوازل</option>
+            <option value="usul">أصول الفقه والاستدلال</option>
+            <option value="comparative">الفقه المقارن</option>
+            <option value="ethics">التربية والتزكية</option>
+            <option value="hadith">الحديث وتحقيق المتون</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F0EAE0]">
+          <div class="flex flex-wrap items-center gap-2" id="madhhab-chips">
+            <button data-madhhab="all" type="button" class="madhhab-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-[#0F4C4C] text-white border-[#0F4C4C]">الكل (20)</button>
+            <button data-madhhab="الحنفي" type="button" class="madhhab-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-white text-[#48544E] border-[#DDD5C5]">الحنفي (5)</button>
+            <button data-madhhab="المالكي" type="button" class="madhhab-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-white text-[#48544E] border-[#DDD5C5]">المالكي (5)</button>
+            <button data-madhhab="الشافعي" type="button" class="madhhab-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-white text-[#48544E] border-[#DDD5C5]">الشافعي (5)</button>
+            <button data-madhhab="الحنبلي" type="button" class="madhhab-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-white text-[#48544E] border-[#DDD5C5]">الحنبلي (5)</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="toggle-saved" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-[#DDD5C5] bg-white text-[#48544E] hover:border-[#B48738] transition">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+              <span>المحفوظة (<span id="saved-count">0</span>)</span>
+            </button>
+            <button id="export-saved" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs text-[#0F4C4C] border border-[#C3DCD9] bg-[#E9F2F1] hover:bg-[#D5E8E6] transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>نسخ قائمتي</span>
+            </button>
+            <button id="reset-filters" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs text-[#6B7570] hover:text-[#0F4C4C] hover:bg-[#F4F0E6] transition">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>إعادة تعيين</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs sm:text-sm text-[#5A6560] px-1">
+        <p id="results-summary">عرض 20 من أصل 20 عالماً</p>
+        <p class="hidden sm:block">اضغط على أي بطاقة لعرض الكتل الست والمصفوفة وشبكة السند</p>
+      </div>
+
+      <div id="scholars-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+      <div id="empty-state" class="hidden bg-white rounded-2xl border border-[#E7E0D2] p-10 text-center">
+        <h3 class="font-semibold text-[#1E2421] mb-1">لا توجد بطاقات مطابقة للتصفية الحالية</h3>
+        <p class="text-sm text-[#5A6560] mb-4">جرّب توسيع البحث أو إعادة تعيين الفلاتر.</p>
+        <button id="empty-reset-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F4C4C] text-white text-sm font-medium hover:bg-[#176666] transition">عرض جميع العلماء</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CHRONOLOGICAL TIMELINE -->
+    <section id="view-timeline" class="hidden space-y-6 animate-fade">
+      <div class="bg-white rounded-2xl border border-[#E7E0D2] p-6 shadow-sm space-y-4">
+        <div>
+          <h2 data-i18n="tl_title" class="font-amiri text-2xl sm:text-3xl font-bold text-[#0F4C4C] mb-1">الخريطة الزمنية والجغرافية وشبكة السند</h2>
+          <p class="text-sm text-[#5A6560]">استمرار السند الفقهي المعتدل من القرن الثاني الهجري حتى العصر الحديث عبر الحواضر العلمية الكبرى.</p>
+        </div>
+
+        <!-- Verified Teacher-Student Lineage Chains -->
+        <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-4 space-y-2.5">
+          <span class="text-xs font-semibold text-[#8A5D12] flex items-center gap-1.5">
+            <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+            سلاسل تلمذة مباشرة موثّقة تاريخياً داخل الأطلس (اضغط على أي اسم لفتح بطاقته)
+          </span>
+          <div class="flex flex-col gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[#6B7570] font-medium ml-1">السند التأسيسي بين المذاهب:</span>
+              <button type="button" data-chain-open="malik" class="px-2.5 py-1 rounded-lg bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5] font-medium hover:opacity-85">مالك بن أنس (المدينة)</button>
+              <span class="text-[#B48738]">←</span>
+              <button type="button" data-chain-open="shafii" class="px-2.5 py-1 rounded-lg bg-[#FBF3E4] text-[#8A5D12] border border-[#EDD7AD] font-medium hover:opacity-85">الإمام الشافعي (مصر)</button>
+              <span class="text-[#B48738]">←</span>
+              <button type="button" data-chain-open="ahmad" class="px-2.5 py-1 rounded-lg bg-[#F6EEF5] text-[#672D61] border border-[#E3C9E0] font-medium hover:opacity-85">أحمد بن حنبل (بغداد)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[#6B7570] font-medium ml-1">السند الحنفي والقضائي:</span>
+              <button type="button" data-chain-open="abu-hanifa" class="px-2.5 py-1 rounded-lg bg-[#EEF3FA] text-[#1E4474] border border-[#C9DAF0] font-medium hover:opacity-85">أبو حنيفة (الكوفة)</button>
+              <span class="text-[#B48738]">←</span>
+              <button type="button" data-chain-open="abu-yusuf" class="px-2.5 py-1 rounded-lg bg-[#EEF3FA] text-[#1E4474] border border-[#C9DAF0] font-medium hover:opacity-85">أبو يوسف (بغداد)</button>
+              <span class="text-[#B48738]">←</span>
+              <button type="button" data-chain-open="ahmad" class="px-2.5 py-1 rounded-lg bg-[#F6EEF5] text-[#672D61] border border-[#E3C9E0] font-medium hover:opacity-85">أحمد بن حنبل (بغداد)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[#6B7570] font-medium ml-1">سند المدرسة المغاربية الإصلاحية:</span>
+              <button type="button" data-chain-open="ibn-ashur" class="px-2.5 py-1 rounded-lg bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5] font-medium hover:opacity-85">الطاهر بن عاشور (تونس)</button>
+              <span class="text-[#B48738]">←</span>
+              <button type="button" data-chain-open="ibn-badis" class="px-2.5 py-1 rounded-lg bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5] font-medium hover:opacity-85">عبد الحميد بن باديس (قسنطينة)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Geographic Hub Filter -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-[#5A6560] font-medium">تصفية بالحاضرة العلمية:</span>
+          <button type="button" data-geo="all" class="geo-chip px-3 py-1 rounded-full border bg-[#0F4C4C] text-white border-[#0F4C4C] transition">الكل</button>
+          <button type="button" data-geo="العراق" class="geo-chip px-3 py-1 rounded-full border bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C] transition">العراق</button>
+          <button type="button" data-geo="الشام" class="geo-chip px-3 py-1 rounded-full border bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C] transition">الشام وسوريا</button>
+          <button type="button" data-geo="مصر" class="geo-chip px-3 py-1 rounded-full border bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C] transition">مصر</button>
+          <button type="button" data-geo="الأندلس" class="geo-chip px-3 py-1 rounded-full border bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C] transition">الأندلس</button>
+          <button type="button" data-geo="تونس" class="geo-chip px-3 py-1 rounded-full border bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C] transition">تونس والجزائر</button>
+        </div>
+      </div>
+      <div id="timeline-container" class="space-y-6"></div>
+    </section>
+
+    <!-- VIEW 5: FIQH COUNCILS & CONTEMPORARY ISSUES -->
+    <section id="view-councils" class="hidden space-y-6 animate-fade">
+      <div class="rounded-2xl bg-[#0F4C4C] text-white p-6 sm:p-8 shadow-sm">
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#F1D599] bg-white/10 px-3 py-1 rounded-full mb-3">
+          <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+          الاجتهاد الجماعي للنوازل المستجدة
+        </span>
+        <h2 data-i18n="councils_title" class="font-amiri text-2xl sm:text-3xl font-bold mb-2">المجامع الفقهية والمؤسسات العلمية المعتمدة</h2>
+        <p class="text-sm text-white/85 leading-relaxed max-w-3xl">
+          في القضايا المستجدة التي لم يعاصرها أئمة التاريخ (كالعملات الرقمية، والذكاء الاصطناعي، والتقنيات الطبية، والتأمين الحديث)، لا يصح الاعتماد على اجتهادات فردية متسرعة؛ بل يُرجع إلى <strong>الاجتهاد الجماعي للمجامع الفقهية</strong> بمشاركة الخبراء.
+        </p>
+      </div>
+
+      <!-- Filter pills for contemporary issues -->
+      <div class="bg-white rounded-2xl border border-[#E7E0D2] p-4 sm:p-5 shadow-sm flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-[#5A6560] font-medium ml-1">تصفية حسب مجال النازلة:</span>
+        <button type="button" data-council-filter="all" class="council-filter px-3 py-1.5 rounded-full border transition bg-[#0F4C4C] text-white border-[#0F4C4C]">الكل</button>
+        <button type="button" data-council-filter="المالية" class="council-filter px-3 py-1.5 rounded-full border transition bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C]">المالية والاقتصاد</button>
+        <button type="button" data-council-filter="الطبية" class="council-filter px-3 py-1.5 rounded-full border transition bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C]">الطبية والأخلاق</button>
+        <button type="button" data-council-filter="المواطنة" class="council-filter px-3 py-1.5 rounded-full border transition bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C]">الأقليات والمواطنة</button>
+        <button type="button" data-council-filter="الوسطية" class="council-filter px-3 py-1.5 rounded-full border transition bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C]">الأسرة والوسطية</button>
+      </div>
+
+      <div id="councils-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Editorial note on citation discipline -->
+      <div class="rounded-2xl border border-[#EDD7AD] bg-[#FBF6EC] p-5 text-xs sm:text-sm text-[#5E4720] leading-relaxed flex gap-3 items-start">
+        <i data-lucide="file-check-2" class="w-5 h-5 text-[#8A5D12] shrink-0 mt-0.5"></i>
+        <div>
+          <strong class="text-[#6E490C] block mb-1">ضابط التوثيق في النوازل المعاصرة</strong>
+          التزاماً بمنع الهلوسة، لا تضع المنصة أرقام قرارات فقهية أو نصوصاً افتراضية؛ عند ربط المنصة بقاعدة البيانات المرجعية يُرفق كل قرار بـ <strong>رقم الدورة، رقم القرار، ونصه الرسمي الكامل</strong> مع الاستشارة الطبية أو الاقتصادية المصاحبة له.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CONSTITUTION / CHARTER -->
+    <section id="view-charter" class="hidden space-y-6 animate-fade">
+      <div class="bg-[#0F4C4C] text-white rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#F1D599] bg-white/10 px-3 py-1 rounded-full mb-3">
+          <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i>
+          أولاً: ديباجة الميثاق (فلسفة المنصة)
+        </span>
+        <h2 data-i18n="charter_title" class="font-amiri text-2xl sm:text-3xl font-bold mb-3">الدستور العلمي المعلن للمنصة</h2>
+        <p class="font-amiri text-lg sm:text-xl text-white/95 leading-relaxed max-w-4xl">
+          «تقوم هذه المنصة على مبدأ التعريف بأهل الرسوخ العلمي وإبراز جوانب تميزهم، لا على مبدأ المحاكمة أو الجرح والتعديل. إننا لا ندّعي حصر أهل العلم، ولا نصدر أحكاماً على من لم يُدرج في المنصة؛ بل نقدم خريطة معرفية موثقة لعلماء الأمة عبر العصور ممن اجتمعت فيهم شروط الأهلية العلمية، والاعتدال المنهجي، والوعي بالواقع الإنساني، ليكونوا مراجع آمنة للمسلمين في زمن اضطراب الفتوى.»
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E7E0D2] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-semibold text-[#8A5D12] block mb-1">ثانياً: معايير إدراج العلماء</span>
+        <h3 class="font-amiri text-2xl font-bold text-[#0F4C4C] mb-4">شروط الأهلية الخمسة</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl border border-[#E7E0D2] bg-[#FAF8F3] p-5">
+            <h4 class="font-semibold text-[#0F4C4C] mb-1.5">1. التأصيل العلمي والاتصال المعرفي</h4>
+            <p class="text-[#5A6560] leading-relaxed">التلقي المنهجي عن شيوخ معتبرين ومؤسسات عريقة، والتمكن من علوم الآلة (اللغة، أصول الفقه، التفسير، الحديث).</p>
+          </div>
+          <div class="rounded-2xl border border-[#E7E0D2] bg-[#FAF8F3] p-5">
+            <h4 class="font-semibold text-[#0F4C4C] mb-1.5">2. الانضباط المذهبي والاعتدال</h4>
+            <p class="text-[#5A6560] leading-relaxed">الالتزام بقطعيات العقيدة وأصول أهل السنة والجماعة (بمدارسها المعتبرة: الأثرية والأشعرية والماتريدية) وبأحد المذاهب الفقهية الأربعة، مع اجتناب الغلو والتكفير والتبديع في مسائل الخلاف المعتبر.</p>
+          </div>
+          <div class="rounded-2xl border border-[#E7E0D2] bg-[#FAF8F3] p-5">
+            <h4 class="font-semibold text-[#0F4C4C] mb-1.5">3. العمق المقاصدي والشمولية</h4>
+            <p class="text-[#5A6560] leading-relaxed">فهم مقاصد الشريعة في جلب المصالح ودرء المفاسد، والجمع بين الفقه الظاهر وتزكية النفس والوعي الاجتماعي والنفسي.</p>
+          </div>
+          <div class="rounded-2xl border border-[#E7E0D2] bg-[#FAF8F3] p-5">
+            <h4 class="font-semibold text-[#0F4C4C] mb-1.5">4. التزكية والقبول العلمي</h4>
+            <p class="text-[#5A6560] leading-relaxed">شهادة الأقران والشيوخ للمعاصرين، أو تلقي الأمة لكتبه بالقبول للمتقدمين، مع نتاج علمي موثّق ومؤصّل.</p>
+          </div>
+          <div class="rounded-2xl border border-[#E7E0D2] bg-[#FAF8F3] p-5 md:col-span-2">
+            <h4 class="font-semibold text-[#8A5D12] mb-1.5">5. النزاهة والاستقلالية (الأخلاق)</h4>
+            <p class="text-[#5A6560] leading-relaxed">البعد عن طلب الشهرة والتهريج، وعدم تتبع الشواذ لتصدر الإعلام، وعدم الإفتاء بغير علم إرضاءً للجمهور أو لجهة ما.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-[#EDD7AD] bg-[#FBF6EC] p-6">
+          <span class="text-xs font-semibold text-[#8A5D12] block mb-1">ثالثاً ورابعاً: الضوابط وسياسة غير المدرجين</span>
+          <h3 class="font-amiri text-2xl font-bold text-[#6E490C] mb-3">صمامات الأمان لمنع التحيز</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-[#5E4720] list-disc pr-4 leading-relaxed">
+            <li>التمثيل المتوازن للمذاهب الأربعة عبر مختلف العصور.</li>
+            <li>منع التقييم الرقمي بالنجوم واعتماد التوصيف النوعي للتميز.</li>
+            <li>الفصل بين الموقف الشخصي والأهلية العلمية، والاعتماد على لجنة تحكيم جماعية (3 أعضاء على الأقل).</li>
+            <li>التوثيق المصدري الصارم، مع التأكيد أن عدم إدراج عالم معين لا يعني الطعن في علمه أو عدالته.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E7E0D2] p-6 shadow-sm">
+          <h3 class="font-amiri text-xl font-bold text-[#0F4C4C] mb-1 flex items-center gap-2">
+            <i data-lucide="message-square-plus" class="w-5 h-5 text-[#B48738]"></i>
+            <span>آلية المراجعة والتصحيح المفتوحة</span>
+          </h3>
+          <p class="text-xs text-[#5A6560] mb-3">قدّم ملاحظة توثيقية أو تصحيحاً مسنداً لمصدر ليُضاف لسجل المراجعة.</p>
+          <form id="review-form" class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="review-scholar" type="text" required placeholder="اسم العالم أو المسألة..." class="px-3 py-2 rounded-xl border border-[#DDD5C5] bg-[#FAF8F3] text-sm" />
+              <input id="review-source" type="text" required placeholder="المصدر (كتاب، جزء، صفحة)..." class="px-3 py-2 rounded-xl border border-[#DDD5C5] bg-[#FAF8F3] text-sm" />
+            </div>
+            <textarea id="review-note" rows="2" required placeholder="نص الملاحظة أو التصحيح المقترح..." class="w-full px-3 py-2 rounded-xl border border-[#DDD5C5] bg-[#FAF8F3] text-sm"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#0F4C4C] text-white text-sm font-medium hover:bg-[#176666] transition">إرسال للسجل الميداني</button>
+          </form>
+          <div id="review-log" class="mt-3 space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Clause 5: Financial Independence & Open Knowledge Endowment -->
+      <div class="bg-white rounded-2xl border border-[#C3E2D5] p-6 shadow-sm flex flex-col sm:flex-row gap-4 items-start">
+        <div class="w-10 h-10 rounded-xl bg-[#EBF5F1] text-[#125846] flex items-center justify-center shrink-0">
+          <i data-lucide="landmark" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="text-xs font-semibold text-[#125846] block mb-0.5">خامساً: الاستدامة والاستقلالية المالية</span>
+          <h3 class="font-amiri text-2xl font-bold text-[#0F4C4C] mb-1.5">ميثاق الوقف المعرفي ومنع الإعلانات والتمويل المشروط</h3>
+          <p class="text-xs sm:text-sm text-[#45504B] leading-relaxed">
+            تحقيقاً لشرط <strong>النزاهة والاستقلالية</strong>، تلتزم المنصة بعدم الاعتماد على الإعلانات التجارية أو التمويل الحزبي أو الرعايات المشروطة التي تؤثر في معايير الإدراج؛ ويُقترح تشغيلها بنموذج <strong>وقف معرفي مفتوح المصدر</strong> (مساهمات مجتمعية شفافة أو منح علمية غير مشروطة مع نشر تقرير مالي دوري معلن للجميع).
+          </p>
+        </div>
+      </div>
+
+      <!-- Clause 6: Neutralizing Controversy, Conflict of Interest & Contemporary Scholars -->
+      <div class="bg-white rounded-2xl border border-[#EDD7AD] p-6 shadow-sm space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#FBF6EC] text-[#8A5D12] flex items-center justify-center shrink-0">
+            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-[#8A5D12] block mb-0.5">سادساً: تحصين المنصة من الشبهات والجدل</span>
+            <h3 class="font-amiri text-2xl font-bold text-[#6E490C]">ضوابط منع الاحتكار الفكري وتضارب المصالح</h3>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-[#45504B] leading-relaxed">
+          <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-4">
+            <strong class="block text-[#0F4C4C] mb-1">1. عدم تبنّي المواقف المعاصرة</strong>
+            إدراج عالم معاصر أو مجمع فقهي لا يعني تبنّي المنصة لكل مواقفه السياسية أو تفرداته الفقهية، بل إبراز إسهامه المعتبر مع حفظ التعددية المذهبية.
+          </div>
+          <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-4">
+            <strong class="block text-[#0F4C4C] mb-1">2. تنوّع اللجنة وتضارب المصالح</strong>
+            يُشترط ألا يجتمع أعضاء اللجنة الثلاثية على مذهب واحد أو جهة تمويل واحدة، مع إلزام الإفصاح والتنحي عند مراجعة ملف ذي صلة مباشرة.
+          </div>
+          <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-4">
+            <strong class="block text-[#0F4C4C] mb-1">3. فصل التلخيص عن النص الحرفي</strong>
+            لا يُوسَم أي مبدأ بـ«نص حرفي ثابت» إلا بعد إدخال الاقتباس الكامل مع المحقق والطبعة والجزء والصفحة؛ ما قبل ذلك يُوسم بوضوح كـ«مبدأ مستخلص».
+          </div>
+        </div>
+      </div>
+
+      <!-- Depth Verification Progress Tracker -->
+      <div class="bg-white rounded-2xl border border-[#E7E0D2] p-6 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold text-[#8A5D12] block mb-0.5">مؤشر عمق التوثيق للنواة الحالية</span>
+            <h3 class="font-amiri text-2xl font-bold text-[#0F4C4C]">حالة تدقيق ملفات العلماء العشرين والمجامع الخمسة</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-[#EEF3FA] text-[#1E4474] border border-[#C9DAF0] font-medium">المرحلة: إثراء العمق قبل التوسّع العددي</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pt-1">
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-medium text-[#1E2421]"><span>البطاقات السداسية والوسوم</span><span>20 / 20</span></div>
+            <div class="w-full h-2.5 rounded-full bg-[#F0EAE0] overflow-hidden"><div class="h-full bg-[#0F4C4C] rounded-full" style="width: 100%"></div></div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-medium text-[#1E2421]"><span>المجامع والهيئات المالية</span><span>5 / 5</span></div>
+            <div class="w-full h-2.5 rounded-full bg-[#F0EAE0] overflow-hidden"><div class="h-full bg-[#125846] rounded-full" style="width: 100%"></div></div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-medium text-[#8A5D12]"><span>الاقتباس الحرفي (جزء/صفحة)</span><span>20 / 20 (مكتملة — بانتظار اعتماد اللجنة)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-[#F0EAE0] overflow-hidden"><div class="h-full bg-[#B48738] rounded-full" style="width: 100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clause 7: Interactive 3-Member Committee Approval Simulator -->
+      <div class="bg-white rounded-2xl border border-[#E7E0D2] p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold text-[#0F4C4C] block mb-0.5">لوحة التحكيم المبسّطة (محاكاة داخلية)</span>
+            <h3 class="font-amiri text-2xl font-bold text-[#0F4C4C]">شرط التوافق الثلاثي قبل نشر أي بطاقة عالم</h3>
+          </div>
+          <span id="committee-result-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#FBF3E4] text-[#8A5D12] border border-[#EDD7AD]">الحالة: قيد المراجعة (0 / 3)</span>
+        </div>
+        <p class="text-xs text-[#5A6560]">جرّب تصويت المحكّمين الثلاثة (من مذاهب وتخصصات متنوعة) لترى كيف لا تُنشر البطاقة إلا بعد موافقتهم جميعاً:</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-3.5 space-y-2">
+            <strong class="block text-[#1E2421]">المحكّم 1: مختص حنفي / مالكي</strong>
+            <select data-reviewer="0" class="reviewer-vote w-full px-2.5 py-1.5 rounded-lg border border-[#DDD5C5] bg-white">
+              <option value="pending">قيد المراجعة</option>
+              <option value="approved">أوافق (مستوفٍ للشروط)</option>
+              <option value="revise">يحتاج توثيقاً إضافياً</option>
+            </select>
+          </div>
+          <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-3.5 space-y-2">
+            <strong class="block text-[#1E2421]">المحكّم 2: مختص شافعي / حنبلي</strong>
+            <select data-reviewer="1" class="reviewer-vote w-full px-2.5 py-1.5 rounded-lg border border-[#DDD5C5] bg-white">
+              <option value="pending">قيد المراجعة</option>
+              <option value="approved">أوافق (مستوفٍ للشروط)</option>
+              <option value="revise">يحتاج توثيقاً إضافياً</option>
+            </select>
+          </div>
+          <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-3.5 space-y-2">
+            <strong class="block text-[#1E2421]">المحكّم 3: مختص مقاصد وأصول</strong>
+            <select data-reviewer="2" class="reviewer-vote w-full px-2.5 py-1.5 rounded-lg border border-[#DDD5C5] bg-white">
+              <option value="pending">قيد المراجعة</option>
+              <option value="approved">أوافق (مستوفٍ للشروط)</option>
+              <option value="revise">يحتاج توثيقاً إضافياً</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clause 8: Live 20/20 Committee Handbook Audit Table -->
+      <div class="bg-white rounded-2xl border border-[#E7E0D2] p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-[#8A5D12] block mb-0.5">بيانات دليل اللجنة العلمية (مدمجة مباشرة داخل المنصة)</span>
+            <h3 class="font-amiri text-2xl font-bold text-[#0F4C4C]">ورقة عمل التدقيق والمراجعة (20 / 20)</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="audit-signed-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5]">توقيعات محلية: 0 / 20</span>
+            <button type="button" id="export-audit-csv" class="px-3 py-1.5 rounded-lg bg-[#0F4C4C] text-white text-xs font-medium hover:opacity-90">تصدير CSV للجنة</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" data-audit-filter="all" class="audit-filter-btn px-3 py-1.5 rounded-full border border-[#0F4C4C] bg-[#0F4C4C] text-white font-medium">الكل (20)</button>
+          <button type="button" data-audit-filter="ready" class="audit-filter-btn px-3 py-1.5 rounded-full border border-[#DDD5C5] bg-[#FAF8F3] text-[#1E2421] font-medium">نص حرفي موثّق (15)</button>
+          <button type="button" data-audit-filter="print_check" class="audit-filter-btn px-3 py-1.5 rounded-full border border-[#DDD5C5] bg-[#FAF8F3] text-[#8A5D12] font-medium">تدقيق صفحة مطبوعة (5)</button>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#EDE6D8]">
+          <table class="w-full text-xs text-right border-collapse">
+            <thead class="bg-[#FAF8F3] text-[#0F4C4C] border-b border-[#EDE6D8]">
+              <tr>
+                <th class="p-2.5 font-semibold whitespace-nowrap">#</th>
+                <th class="p-2.5 font-semibold whitespace-nowrap">العالم</th>
+                <th class="p-2.5 font-semibold whitespace-nowrap">المذهب</th>
+                <th class="p-2.5 font-semibold min-w-[200px]">المصدر والطبعة والجزء/الصفحة</th>
+                <th class="p-2.5 font-semibold min-w-[160px]">ملاحظة للجنة</th>
+                <th class="p-2.5 font-semibold whitespace-nowrap text-center">مراجعة</th>
+              </tr>
+            </thead>
+            <tbody id="committee-audit-tbody" class="divide-y divide-[#F0EAE0] bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scholar Detail Modal -->
+  <div id="scholar-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-6">
+    <div id="modal-panel" class="bg-white w-full max-w-3xl max-h-[90vh] rounded-2xl border border-[#E7E0D2] shadow-2xl flex flex-col overflow-hidden animate-fade"></div>
+  </div>
+
+  <!-- Floating Compare Bar -->
+  <div id="compare-bar" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:right-6 z-40 bg-[#0F4C4C] text-white rounded-2xl shadow-xl border border-white/15 px-4 py-3 flex items-center justify-between gap-4">
+    <div class="text-xs sm:text-sm">
+      <strong id="compare-count">0</strong> علماء للمقارنة (الحد الأقصى 3)
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="clear-compare" type="button" class="text-xs text-white/80 hover:text-white px-2 py-1">مسح</button>
+      <button id="open-compare" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#F1D599] text-[#1E2421] text-xs font-bold hover:bg-[#F8E2B3] transition">مقارنة الآن</button>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-6">
+    <div id="compare-panel" class="bg-white w-full max-w-5xl max-h-[88vh] rounded-2xl border border-[#E7E0D2] shadow-2xl flex flex-col overflow-hidden animate-fade"></div>
+  </div>
+
+  <!-- Floating Voice Assistant Button (Accessible for non-literate users) -->
+  <button
+    id="voice-fab"
+    type="button"
+    aria-label="المساعد الصوتي"
+    class="fixed bottom-5 left-5 z-40 px-4 py-3 rounded-full bg-[#B48738] hover:bg-[#9E752E] text-white shadow-xl border-2 border-white flex items-center gap-2 text-sm font-semibold transition transform hover:scale-105"
+  >
+    <i data-lucide="mic" class="w-5 h-5"></i>
+    <span>اسأل بالصوت</span>
+  </button>
+
+  <!-- Voice AI Assistant Modal -->
+  <div id="voice-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white w-full max-w-lg rounded-3xl border border-[#E7E0D2] shadow-2xl overflow-hidden animate-fade flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 bg-[#0F4C4C] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center">
+            <i data-lucide="audio-lines" class="w-5 h-5 text-[#F1D599]"></i>
+          </div>
+          <div>
+            <h2 class="font-amiri text-xl font-bold leading-tight">المساعد الصوتي الموجّه</h2>
+            <p class="text-[11px] text-white/80">تكلّم بلغتك البسيطة وسيدلك على العالم والمصدر المناسب</p>
+          </div>
+        </div>
+        <button id="close-voice" type="button" aria-label="إغلاق" class="p-2 rounded-xl hover:bg-white/15 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <!-- Big Tap-to-Speak Button -->
+        <div class="text-center space-y-2.5">
+          <button
+            id="voice-mic-btn"
+            type="button"
+            class="w-24 h-24 mx-auto rounded-full bg-[#0F4C4C] hover:bg-[#176666] text-white shadow-lg border-4 border-[#E9F2F1] flex items-center justify-center transition"
+            aria-label="ابدأ التحدث"
+          >
+            <i data-lucide="mic" class="w-10 h-10"></i>
+          </button>
+          <p id="voice-status" class="text-sm font-medium text-[#0F4C4C]">اضغط على زر الميكروفون وتكلّم</p>
+        </div>
+
+        <!-- Simple Big-Button Prompts for non-literate / elderly users -->
+        <div class="space-y-1.5">
+          <span class="block text-xs text-[#6B7570] text-center">أو اضغط على سؤال جاهز للاستماع للتوجيه:</span>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" data-voice-q="قرض بنكي ومعاملة مالية" class="voice-quick px-4 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#DDD5C5] hover:border-[#0F4C4C] text-sm font-medium text-[#1E2421] flex items-center justify-between transition">
+              <span>💰 سؤال عن قرض بنكي أو تجارة</span>
+              <i data-lucide="volume-2" class="w-4 h-4 text-[#0F4C4C]"></i>
+            </button>
+            <button type="button" data-voice-q="خلاف عائلي وطلاق وحضانة" class="voice-quick px-4 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#DDD5C5] hover:border-[#0F4C4C] text-sm font-medium text-[#1E2421] flex items-center justify-between transition">
+              <span>🏠 سؤال عن الأسرة والزواج والطلاق</span>
+              <i data-lucide="volume-2" class="w-4 h-4 text-[#0F4C4C]"></i>
+            </button>
+            <button type="button" data-voice-q="قلق واكتئاب وحزن وضيق" class="voice-quick px-4 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#DDD5C5] hover:border-[#0F4C4C] text-sm font-medium text-[#1E2421] flex items-center justify-between transition">
+              <span>🤲 أشعر بالضيق وأريد طمأنينة وتوبة</span>
+              <i data-lucide="volume-2" class="w-4 h-4 text-[#0F4C4C]"></i>
+            </button>
+            <button type="button" data-voice-q="عملات رقمية وذكاء اصطناعي" class="voice-quick px-4 py-2.5 rounded-xl bg-[#FBF6EC] border border-[#EDD7AD] hover:border-[#B48738] text-sm font-medium text-[#6E490C] flex items-center justify-between transition">
+              <span>📱 مسألة عصرية جديدة (رقمي / طبي)</span>
+              <i data-lucide="volume-2" class="w-4 h-4 text-[#8A5D12]"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Text Input Fallback -->
+        <form id="voice-text-form" class="flex gap-2">
+          <input id="voice-text-input" type="text" placeholder="أو اكتب سؤالك هنا..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#DDD5C5] bg-[#FAF8F3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0F4C4C]/25" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#0F4C4C] text-white text-sm font-medium hover:bg-[#176666] transition">وجّهني</button>
+        </form>
+
+        <!-- Assistant Answer Box -->
+        <div id="voice-answer" class="hidden rounded-2xl border border-[#C3E2D5] bg-[#EBF5F1] p-4 space-y-2.5"></div>
+
+        <p class="text-[11px] text-[#6B7570] text-center leading-relaxed">
+          أنا مساعد توجيه صوتي فقط داخل مصادر الأطلس ولا أُصدر فتاوى شخصية. في واقعتك الخاصة استفتِ عالماً مؤهلاً أو مجمعاً فقهياً معتبراً.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-[#1E2421] text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#93D5BE]"></i>
+    <span id="toast-text"></span>
+  </div>
+
+  <footer class="border-t border-[#E7E0D2] bg-white/70 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B7570]">
+      <span>أطلس العلماء الوسطيين — النواة التأسيسية (20 عالماً عبر المذاهب الأربعة)</span>
+      <span>ملف مستقل قابل للحفظ والعمل دون إنترنت (Offline-ready data) • تصحيح: ابن باديس والبهوتي</span>
+    </div>
+  </footer>
+
+  <script>
+    const SCHOLARS = [
+      // === الحنفي (5) ===
+      {
+        id: 'abu-hanifa',
+        name: 'أبو حنيفة النعمان بن ثابت',
+        shortName: 'أبو حنيفة النعمان',
+        madhhab: 'الحنفي',
+        rank: 'مؤسس المذهب ومجتهد مطلق',
+        deathYearNum: 150,
+        deathHijri: '150 هـ',
+        century: 'القرن 2 هـ',
+        city: 'الكوفة، العراق',
+        era: 'founding',
+        eraLabel: 'التأسيس (ق 2–3 هـ)',
+        domains: ['transactions', 'usul', 'governance'],
+        spotlight: 'التقعيد الفقهي والرأي المنضبط وفقه المعاملات',
+        humanBridge: 'بصفته تاجراً فقيهاً، بنى الفقه على الأصول والقواعد الكلية ونزّل المسائل المفترضة قبل وقوعها لتيسير التجارة وحفظ الحقوق.',
+        teachers: ['حماد بن أبي سليمان', 'عطاء بن أبي رباح'],
+        students: ['أبو يوسف يعقوب', 'محمد بن الحسن الشيباني'],
+        books: [
+          { title: 'الفقه الأكبر', note: 'في أصول العقيدة الوسطية' },
+          { title: 'مسند أبي حنيفة', note: 'مروياته الحديثية المجموعة' },
+          { title: 'الآثار', note: 'فقهه وأقواله المؤصلة برواية تلاميذه' }
+        ],
+        matrix: {
+          fiqh: ['فقه المعاملات المالية والاقتصاد', 'الفقه التقديري'],
+          usul: ['تأصيل قواعد الرأي والقياس', 'التقعيد الكلي'],
+          spiritual: ['الورع في الفتوى', 'التوازن بين السوق والآخرة'],
+          encyclopedic: ['الربط بالواقع الاقتصادي']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'تُراجع أقوال الإمام من روايات صاحبيه (أبي يوسف ومحمد بن الحسن) لا من النقول المنقطعة.',
+        principle: { topic: 'أدب الخلاف وقبول الصواب (نص حرفي موثّق)', keywords: ['المعاملات', 'التجارة', 'الخلاف', 'التيسير', 'الرأي'], summary: '«قولنا هذا رأي وهو أحسن ما قدرنا عليه، فمن جاءنا بأحسن من قولنا فهو أولى بالصواب منا.»', source: 'تاريخ بغداد للخطيب البغدادي (ط العلمية)، ج 13، ص 351 (المكتبة الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'abu-yusuf',
+        name: 'يعقوب بن إبراهيم الأنصاري (أبو يوسف)',
+        shortName: 'أبو يوسف يعقوب',
+        madhhab: 'الحنفي',
+        rank: 'قاضي القضاة ومجتهد المذهب',
+        deathYearNum: 182,
+        deathHijri: '182 هـ',
+        century: 'القرن 2 هـ',
+        city: 'بغداد، العراق',
+        era: 'founding',
+        eraLabel: 'التأسيس (ق 2–3 هـ)',
+        domains: ['governance', 'transactions', 'comparative'],
+        spotlight: 'فقه القضاء والسياسة الشرعية وإدارة الدولة',
+        humanBridge: 'أول من جمع بين الفقه العميق وإدارة بيت المال والقضاء على مستوى الدولة، ووضع مرجعاً خالداً في الضرائب والعدل الإداري وحقوق الرعية.',
+        teachers: ['أبو حنيفة النعمان', 'ابن أبي ليلى'],
+        students: ['أحمد بن حنبل', 'بشر بن الوليد'],
+        books: [
+          { title: 'الخراج', note: 'دستور المالية العامة والعدل الإداري والضرائب' },
+          { title: 'اختلاف أبي حنيفة وابن أبي ليلى', note: 'أوليات الفقه المقارن' }
+        ],
+        matrix: {
+          fiqh: ['السياسة الشرعية وفقه الدولة', 'فقه القضاء والمالية'],
+          usul: ['مراعاة العرف والمصلحة العامة'],
+          spiritual: ['إقامة العدل وحماية الضعفاء'],
+          encyclopedic: ['الخبرة القضائية والإدارية']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'مرجعه الأساسي في المالية العامة والسياسة الشرعية هو كتاب «الخراج» المحقّق.',
+        principle: { topic: 'الخراج والمالية العامة والعدل الإداري (نص حرفي موثّق)', keywords: ['الخراج', 'الدولة', 'العدل', 'القضاء', 'السياسة الشرعية', 'الضرائب'], summary: '«فلو تقربت إلى الله عز وجل يا أمير المؤمنين بالجلوس لمظالم رعيتك في الشهر أو [الاثنين]...» — توجيه قضائي إداري لرفع الظلم وتفقد حقوق الرعية.', source: 'كتاب الخراج لأبي يوسف (نقلته مجلة المنار، المكتبة الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'sarakhsi',
+        name: 'شمس الأئمة أبو بكر السرخسي',
+        shortName: 'شمس الأئمة السرخسي',
+        madhhab: 'الحنفي',
+        rank: 'مجتهد في المذهب وفقيه أصولي',
+        deathYearNum: 483,
+        deathHijri: '483 هـ',
+        century: 'القرن 5 هـ',
+        city: 'ما وراء النهر (بخارى / أوزجند)',
+        era: 'synthesis',
+        eraLabel: 'التحقيق والمتأخرون (ق 5–13 هـ)',
+        domains: ['usul', 'transactions', 'governance', 'comparative'],
+        spotlight: 'الموسوعية الأصولية والبيان والعلاقات الدولية',
+        humanBridge: 'ربط الفروع الفقهية بالعلل والمقاصد في إملاء موسوعي جامع، مراعياً العرف وحقوق غير المسلمين والعهود في السلم والحرب.',
+        teachers: ['عبد العزيز الحلواني'],
+        students: ['محمود الأوزجندي'],
+        books: [
+          { title: 'المبسوط (30 مجلداً)', note: 'موسوعة فقهية وتأصيلية جامعة' },
+          { title: 'شرح السير الكبير', note: 'شرحه على كتاب محمد بن الحسن الشيباني في السلم والحرب والعلاقات الدولية' },
+          { title: 'أصول السرخسي', note: 'في ضبط قواعد الاستنباط' }
+        ],
+        matrix: {
+          fiqh: ['السياسة الشرعية', 'المعاملات والعقود', 'الفقه المقارن'],
+          usul: ['تحرير القواعد الأصولية', 'اعتبار العرف'],
+          spiritual: ['العدل وحفظ الكرامة الإنسانية'],
+          encyclopedic: ['العالم الموسوعي', 'القانون الدولي']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'تُنقل آراؤه في السير والعهود من «شرح السير الكبير» مع مراعاة سياق العلاقات الدولية.',
+        principle: { topic: 'اعتبار العرف الصحيح حيث لا نص يخالفه (نص حرفي موثّق)', keywords: ['العرف', 'العدل', 'العهود', 'المعاملات', 'الدولة'], summary: '«الثابت بالعرف كالثابت بالنص» — ومعناه كما يبيّنه أهل العلم: حيث لا نص يخالفه، وفي موضع آخر: «الثابت بالعرف كالثابت بالشرط».', source: 'المبسوط للسرخسي، ج 23، ص 85؛ وج 13، ص 14؛ وج 30 (ومجلة الأزهر)' }, verbatimVerified: true
+      },
+      {
+        id: 'ibn-abidin',
+        name: 'محمد أمين بن عمر ابن عابدين',
+        shortName: 'ابن عابدين',
+        madhhab: 'الحنفي',
+        rank: 'خاتمة المحققين في المذهب الحنفي',
+        deathYearNum: 1252,
+        deathHijri: '1252 هـ',
+        century: 'القرن 13 هـ',
+        city: 'دمشق، الشام',
+        era: 'synthesis',
+        eraLabel: 'التحقيق والمتأخرون (ق 5–13 هـ)',
+        domains: ['maqasid', 'transactions', 'usul'],
+        spotlight: 'تحقيق المذهب وضبط أثر العرف في الفتوى',
+        humanBridge: 'أرسى قاعدة تمنع الجمود الفقهي: ربط الفتوى بتغيّر العرف والزمان وأحوال عصر السائل دون المساس بالثوابت.',
+        teachers: ['محمد شاكر العقاد', 'سعيد الحلبي'],
+        students: ['علاء الدين ابن عابدين'],
+        books: [
+          { title: 'رد المحتار على الدر المختار', note: 'المرجع المعتمد في الفتوى الحنفية' },
+          { title: 'نشر العرف', note: 'رسالة محورية في تغير الفتوى بتغير العرف' }
+        ],
+        matrix: {
+          fiqh: ['تحقيق المذهب الحنفي', 'فقه المعاملات والنوازل'],
+          usul: ['مراعاة العرف وفقه التنزيل'],
+          spiritual: ['الورع والانضباط العلمي'],
+          encyclopedic: ['تحقيق التراث وتنقيح المذهب']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'الرجوع إلى «حاشية رد المحتار» يضبط الأقوال المعتمدة ويمنع الأخذ بالأقوال الضعيفة المهجورة.',
+        principle: { topic: 'بناء بعض الأحكام على العرف الصحيح (نص حرفي موثّق)', keywords: ['العرف', 'تغير الفتوى', 'النوازل', 'الجمود'], summary: '«المعروف عرفاً كالمشروط شرطاً، والثابت بالعرف كالثابت بالنص» — مع التفريق الصارم بين العرف الصحيح والعرف الفاسد.', source: 'مجموعة رسائل ابن عابدين (ط إسطنبول 1325 هـ)، ج 2، ص 114 (نشر العرف)' }, verbatimVerified: true
+      },
+      {
+        id: 'zarqa',
+        name: 'مصطفى أحمد الزرقا',
+        shortName: 'مصطفى الزرقا',
+        madhhab: 'الحنفي',
+        rank: 'فقيه مدني وقانوني معاصر',
+        deathYearNum: 1420,
+        deathHijri: '1420 هـ',
+        century: 'العصر الحديث',
+        city: 'حلب ودمشق، سوريا',
+        era: 'modern',
+        eraLabel: 'المحدثون والمعاصرون',
+        domains: ['transactions', 'maqasid', 'usul'],
+        spotlight: 'تجديد الفقه المدني والمعاملات والقانون الحديث',
+        humanBridge: 'أبرز من صاغ الفقه الإسلامي بلغة قانونية معاصرة واضحة، وربطه بالنوازل الاقتصادية والتأمين والمصارف دون تفريط في الأصول.',
+        teachers: ['والده أحمد الزرقا', 'محمد بدر الدين الحسني'],
+        students: ['جيل واسع من فقهاء القانون والشريعة في الشام والأردن'],
+        books: [
+          { title: 'المدخل الفقهي العام', note: 'أشهر مدخل معاصر لنظرية العقد والقواعد' },
+          { title: 'فتاوى مصطفى الزرقا', note: 'في النوازل المالية والاجتماعية المعاصرة' },
+          { title: 'نظام التأمين', note: 'دراسة فقهية اقتصادية مقارنة' }
+        ],
+        matrix: {
+          fiqh: ['فقه المعاملات المالية والاقتصاد', 'الفقه المدني المعاصر'],
+          usul: ['تحرير القواعد الفقهية', 'فقه التنزيل'],
+          spiritual: ['الاعتدال والإنصاف العلمي'],
+          encyclopedic: ['الربط بين الفقه والقانون الحديث']
+        },
+        shieldStatus: 'context',
+        shieldNote: 'تُنسب إليه أحياناً اختياراته في التأمين أو النوازل المالية مجتزأة؛ يجب مراجعة شروطه وضوابطه في كتاب «نظام التأمين» و«فتاويه المحررة».',
+        principle: { topic: 'تعريف القواعد الفقهية الكلية (نص حرفي موثّق)', keywords: ['المعاملات', 'العقود', 'المصالح', 'التأمين', 'الاقتصاد', 'القانون', 'القواعد'], summary: '«أصول فقهية كلية في نصوص موجزة دستورية تتضمن أحكاماً تشريعية عامة في الحوادث التي تدخل تحت موضوعها» — ويؤكد أن «لا ينكر تغير الأحكام (المبنية على المصلحة أو العرف) بتغير الزمن».', source: 'المدخل الفقهي العام لمصطفى الزرقا، ص 948 (ط. دار القلم، دمشق، ط 2، 2004 م؛ وط. جامعة دمشق، ط 7، 1381 هـ / 1961 م)' }, verbatimVerified: true
+      },
+
+      // === المالكي (5) ===
+      {
+        id: 'malik',
+        name: 'مالك بن أنس الأصبحي',
+        shortName: 'مالك بن أنس',
+        madhhab: 'المالكي',
+        rank: 'مؤسس المذهب وإمام دار الهجرة',
+        deathYearNum: 179,
+        deathHijri: '179 هـ',
+        century: 'القرن 2 هـ',
+        city: 'المدينة المنورة، الحجاز',
+        era: 'founding',
+        eraLabel: 'التأسيس (ق 2–3 هـ)',
+        domains: ['hadith', 'maqasid', 'family'],
+        spotlight: 'عمل أهل المدينة والرواية المنهجية والمصالح المرسلة',
+        humanBridge: 'ربط النص بالممارسة الحية لمجتمع المدينة المتوارث، وجعل قول «لا أدري» علامة على الأمانة العلمية ورفض فرض مذهب واحد على الأمة.',
+        teachers: ['نافع مولى ابن عمر', 'ابن شهاب الزهري'],
+        students: ['محمد بن إدريس الشافعي', 'ابن القاسم'],
+        books: [
+          { title: 'الموطأ', note: 'أول مصنّف جامع بين الحديث والفقه والأثر' },
+          { title: 'المدونة الكبرى', note: 'مرويات ابن القاسم عن الإمام مالك بجمع سحنون' }
+        ],
+        matrix: {
+          fiqh: ['فقه الأسرة والمجتمع', 'السنّة وعمل أهل المدينة'],
+          usul: ['المصالح المرسلة', 'سد الذرائع المنضبط'],
+          spiritual: ['الورع في الفتوى', 'التواضع العلمي'],
+          encyclopedic: ['الجمع بين الحديث والفقه']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'تؤخذ روايات الإمام المعتمدة من «الموطأ» و«المدونة».',
+        principle: { topic: 'التثبت في الفتوى وقول لا أدري (نص حرفي موثّق)', keywords: ['الخلاف', 'التنوع', 'الفتوى', 'الورع', 'المصالح', 'لا أدري'], summary: '«ينبغي للعالم أن يورث جلساءه قول: لا أدري، حتى يكون ذلك أصلاً يفزعون إليه» — وروي عنه: «إذا ترك العالم لا أدري أصيبت مقاتله.»', source: 'سير أعلام النبلاء (ط الحديث)، ج 7، ص 168؛ والعقد الفريد (المكتبة الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'ibn-rushd-jadd',
+        name: 'أبو الوليد محمد بن أحمد ابن رشد الجد',
+        shortName: 'ابن رشد الجد',
+        madhhab: 'المالكي',
+        rank: 'قاضي قرطبة ومحقق المذهب المالكي',
+        deathYearNum: 520,
+        deathHijri: '520 هـ',
+        century: 'القرن 6 هـ',
+        city: 'قرطبة، الأندلس',
+        era: 'synthesis',
+        eraLabel: 'التحقيق والمتأخرون (ق 5–13 هـ)',
+        domains: ['comparative', 'governance', 'usul'],
+        spotlight: 'التحصيل والترجيح المقارن وضبط النوازل',
+        humanBridge: 'ضبط مسائل المذهب المالكي في الأندلس والمغرب وقارنها بالأدلة والنوازل القضائية بأسلوب تحليلي متزن وهادئ.',
+        teachers: ['أبو جعفر بن رزق', 'أبو علي الغساني'],
+        students: ['القاضي عياض', 'أبو بكر بن العربي (تأثر به)'],
+        books: [
+          { title: 'البيان والتحصيل', note: 'موسوعة في تعليل مسائل المذهب والترجيح' },
+          { title: 'المقدمات الممهدات', note: 'تمهيد أصولي وفقهي لمسائل المدونة' },
+          { title: 'فتاوى ابن رشد', note: 'نوازل عملية في القضاء والمعاملات' }
+        ],
+        matrix: {
+          fiqh: ['القضاء والنوازل', 'الفقه المقارن'],
+          usul: ['الترجيح المنهجي وتعليل الأحكام'],
+          spiritual: ['الإنصاف في الحكم والفتوى'],
+          encyclopedic: ['تحقيق التراث المالكي الأندلسي']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'يُميَّز دائماً بين «ابن رشد الجد» الفقيه المالكي وحفيده «ابن رشد الحفيد» الفيلسوف صاحب بداية المجتهد.',
+        principle: { topic: 'تعليل الأحكام والتمييز بين الجد والحفيد (توثيق الطبعة)', keywords: ['القضاء', 'النوازل', 'الترجيح', 'الخلاف'], summary: 'منهجه في «البيان والتحصيل» يقوم على شرح مسائل المستخرجة وتوجيهها وتعليلها؛ وتؤكد ترجمته في الشاملة أن «بداية المجتهد» لحفيده لا له.', source: 'البيان والتحصيل والشرح والتوجيه والتعليل، تح. د. محمد حجي وآخرون، دار الغرب الإسلامي (بيروت، ط 2، 1408 هـ / 1988 م، 20 جزءاً — الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'shatibi',
+        name: 'إبراهيم بن موسى اللخمي (أبو إسحاق الشاطبي)',
+        shortName: 'أبو إسحاق الشاطبي',
+        madhhab: 'المالكي',
+        rank: 'مجتهد مقاصدي ومحقق في الأصول',
+        deathYearNum: 790,
+        deathHijri: '790 هـ',
+        century: 'القرن 8 هـ',
+        city: 'غرناطة، الأندلس',
+        era: 'synthesis',
+        eraLabel: 'التحقيق والمتأخرون (ق 5–13 هـ)',
+        domains: ['maqasid', 'usul', 'ethics'],
+        spotlight: 'التأصيل المقاصدي وضبط الكليات والجزئيات',
+        humanBridge: 'أقام علم مقاصد الشريعة على أسس برهانية لحفظ الضروريات الخمس، وعالج الغلو والتساهل من جذورهما الأصولية.',
+        teachers: ['ابن لب الغرناطي', 'أبو عبد الله المقّري'],
+        students: ['أبو بكر بن عاصم'],
+        books: [
+          { title: 'الموافقات في أصول الشريعة', note: 'التأسيس الأعمق لعلم مقاصد الشريعة' },
+          { title: 'الاعتصام', note: 'تحرير مفهوم البدعة والمنهج الوسطي' }
+        ],
+        matrix: {
+          fiqh: ['فقه النوازل والعبادات'],
+          usul: ['التأصيل المقاصدي', 'تحرير الأصول'],
+          spiritual: ['مراعاة التيسير ورفع الحرج', 'علاج الغلو'],
+          encyclopedic: ['الربط الكلي بين الفروع والكليات']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'مرجعه الأساسي كتاب «الموافقات» لضبط الاحتجاج بالمصلحة ومنع الفوضى في التأويل.',
+        principle: { topic: 'مقصد الشريعة الكلي ومصالح العباد (نص حرفي موثّق)', keywords: ['المقاصد', 'المصالح', 'الغلو', 'البدع', 'التيسير'], summary: '«إنّ وضع الشرائع إنما هو لمصالح العباد في العاجل والآجل معاً.»', source: 'الموافقات في أصول الشريعة للشاطبي، ج 2، ص 6 (المكتبة الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'ibn-ashur',
+        name: 'محمد الطاهر بن محمد بن محمد الطاهر ابن عاشور',
+        shortName: 'الطاهر بن عاشور',
+        madhhab: 'المالكي',
+        rank: 'المجدد الأبرز لمقاصد الشريعة وشيخ جامع الزيتونة',
+        deathYearNum: 1393,
+        deathHijri: '1393 هـ',
+        birthDeath: '1296–1393 هـ / 1879–1973 م',
+        century: 'القرنان 13–14 هـ',
+        city: 'تونس (المدرسة الزيتونية)',
+        era: 'modern',
+        eraLabel: 'المحدثون والمعاصرون',
+        domains: ['maqasid', 'family', 'transactions'],
+        spotlight: 'مقاصد الإصلاح والاجتماع والتفسير التحليلي',
+        humanBridge: 'نقل المقاصد إلى علم مستقل ومنضبط؛ يتميز بالربط الفائق بين النص الشرعي والواقع الاجتماعي والنفسي واللغوي دون تفريط في الثوابت.',
+        masteryPoints: [
+          'تفسير القرآن الكريم (التحرير والتنوير): إبراز البلاغة القرآنية وربط الآيات بالسنن الاجتماعية وتهذيب النفس.',
+          'فقه الأسرة والاجتماع: رؤى عميقة في مقاصد نظام الأسرة، وحقوق المرأة، وإصلاح المجتمع المسلم.',
+          'أصول الفقه والمقاصد: التمييز بين التشريع العام الدائم وما صدر عن النبي ﷺ قاضياً أو إماماً أو إرشاداً دنيوياً.'
+        ],
+        methodologyPoints: [
+          'النظرة الكلية المترابطة (الدنيا والآخرة): ربط كل حكم بصلاح الفرد روحياً وصلاح المجتمع عمرانياً.',
+          'التوسط بين الجمود والتمييع: يرفض حرفية النصوص المغفِلة للمقاصد، كما يرفض التلاعب بالنصوص باسم المصلحة بلا ضابط.',
+          'الانفتاح المعرفي المنضبط: استثمار التاريخ وعلم الاجتماع والأدب العربي في فهم النصوص وتنزيلها على واقع الناس.'
+        ],
+        endorsement: 'تولى مشيخة جامع الزيتونة ومنصب شيخ الإسلام المالكي في تونس، وأجمعت المجامع العلمية (كمجمع اللغة العربية بالقاهرة ودمشق) على إمامته ورسوخه العلمي.',
+        teachers: ['عمر بن الشيخ', 'سالم بوحاجب', 'محمد النخلي'],
+        students: ['محمد الفاضل ابن عاشور', 'الشاذلي النيفر'],
+        books: [
+          { title: 'التحرير والتنوير (30 مجلداً)', note: 'موسوعة التفسير اللغوي والمقاصدي والاجتماعي' },
+          { title: 'مقاصد الشريعة الإسلامية', note: 'الكتاب التأسيسي الذي ضبط قواعد هذا العلم حديثاً' },
+          { title: 'أصول النظام الاجتماعي في الإسلام', note: 'رؤية الإسلام لترابط الجانب الروحي بالمدني' },
+          { title: 'فتاوى الشيخ الإمام محمد الطاهر ابن عاشور', note: 'فتاوى موثقة في المعاملات والأحوال الشخصية والنوازل' }
+        ],
+        matrix: {
+          fiqh: ['فقه المعاملات والأسرة', 'فقه الإصلاح الاجتماعي'],
+          usul: ['التأصيل المقاصدي', 'الجمع بين النص والواقع'],
+          spiritual: ['البعد الاجتماعي والإصلاحي', 'الفطرة والسماحة'],
+          encyclopedic: ['العالم الموسوعي', 'الربط بالعلوم الإنسانية']
+        },
+        shieldStatus: 'context',
+        shieldNote: 'قد تُنسب للإمام ابن عاشور أحياناً آراء متساهلة في قضايا الأحوال الشخصية خارج سياقها؛ والصحيح الرجوع إلى نصوصه الكاملة في كتابه «أصول النظام الاجتماعي» أو فتاواه المحققة.',
+        principle: { topic: 'السماحة والفطرة والمقصد العام من التشريع (نص حرفي موثّق)', keywords: ['المقاصد', 'الأحوال الشخصية', 'الأسرة', 'الإصلاح', 'المصالح', 'الفطرة'], summary: '«إن حكمة السماحة في الشريعة أن الله جعل هذه الشريعة دين الفطرة، وأمور الفطرة راجعة إلى الجبلة، فهي كائنة في النفوس سهل عليها قبولها.»', source: 'مقاصد الشريعة الإسلامية للطاهر بن عاشور (تحقيق ابن الخوجة / الميساوي؛ فصل المقصد العام ص 194–199)' }, verbatimVerified: true
+      },
+      {
+        id: 'ibn-badis',
+        name: 'عبد الحميد بن محمد المصطفى بن باديس',
+        shortName: 'عبد الحميد بن باديس',
+        madhhab: 'المالكي',
+        rank: 'رائد النهضة الإصلاحية والتربوية في الجزائر',
+        deathYearNum: 1359,
+        deathHijri: '1359 هـ',
+        birthDeath: '1307–1359 هـ / 1889–1940 م',
+        century: 'القرن 14 هـ',
+        city: 'قسنطينة، الجزائر',
+        era: 'modern',
+        eraLabel: 'المحدثون والمعاصرون',
+        domains: ['ethics', 'family', 'maqasid'],
+        spotlight: 'الإصلاح التربوي والوعي بالواقع ومواجهة الانحرافات',
+        humanBridge: 'جمع بين الأصالة المالكية الزيتونية والتربية الأخلاقية والاجتماعية الحية، وبنى جيلاً متوازناً يجمع بين صفاء العقيدة وحب الوطن والعلم.',
+        teachers: ['حمدان لونيسي', 'محمد النخلي', 'الطاهر ابن عاشور'],
+        students: ['محمد البشير الإبراهيمي (رفيق دربه)', 'مبارك الميلي', 'العربي التبسي'],
+        books: [
+          { title: 'آثار ابن باديس (4 مجلدات)', note: 'مقالاته التفسيرية والتربوية والاجتماعية' },
+          { title: 'مجالس التذكير من كلام الحكيم الخبير', note: 'دروسه التفسيرية الإصلاحية الموثقة' }
+        ],
+        matrix: {
+          fiqh: ['فقه الواقع والإصلاح المجتمعي'],
+          usul: ['الفهم المقاصدي للقرآن والسنة'],
+          spiritual: ['التربية الأخلاقية وبناء الشخصية', 'مواجهة الغلو والخرافة'],
+          encyclopedic: ['الوعي التاريخي والحضاري واللغوي']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'تُوثَّق أقواله من «آثار ابن باديس» ومجلة الشهاب المعتمدة، مع الانتباه لتصحيح اسمه الأول (عبد الحميد لا محمد الطاهر).',
+        principle: { topic: 'الإسلام دين علم خالد والإصلاح التربوي (توثيق الجزء والصفحة)', keywords: ['التربية', 'الإصلاح', 'الجزائر', 'البدع', 'الواقع', 'العلم'], summary: 'توثيق مقالة «الإسلام دين علم خالد» التي يعالج فيها صلة الوحي والدين والإسلام بالعقل والعلم وإصلاح الأخلاق والآداب.', source: 'آثار ابن باديس، ج 3، ص 51 (المكتبة الشاملة؛ نقلاً عن مجلة الشهاب، ج 7، م 12، ص 304–311، غرة رجب 1355 هـ / أكتوبر 1936 م)' }, verbatimVerified: true
+      },
+
+      // === الشافعي (5) ===
+      {
+        id: 'shafii',
+        name: 'محمد بن إدريس الشافعي',
+        shortName: 'الإمام الشافعي',
+        madhhab: 'الشافعي',
+        rank: 'مؤسس المذهب ومؤسس علم أصول الفقه',
+        deathYearNum: 204,
+        deathHijri: '204 هـ',
+        century: 'القرنان 2–3 هـ',
+        city: 'بغداد ومصر',
+        era: 'founding',
+        eraLabel: 'التأسيس (ق 2–3 هـ)',
+        domains: ['usul', 'comparative'],
+        spotlight: 'تأسيس علم أصول الفقه وضبط ميزان الاستنباط',
+        humanBridge: 'وضع قواعد لغة ومنطق تمنع الفوضى في تفسير النصوص، وراجع فقهه بين العراق ومصر مراعاةً لاختلاف البيئات والظروف.',
+        teachers: ['مالك بن أنس', 'سفيان بن عيينة', 'محمد بن الحسن الشيباني'],
+        students: ['أحمد بن حنبل', 'المزني', 'الربيع المرادي'],
+        books: [
+          { title: 'الرسالة', note: 'أول كتاب مؤسس لعلم أصول الفقه' },
+          { title: 'الأم', note: 'موسوعة الفقه الشافعي وتطور المذهب' }
+        ],
+        matrix: {
+          fiqh: ['الفقه المقارن والخلاف العالي'],
+          usul: ['تأسيس علم أصول الفقه', 'مراجعة الفتوى بتغير البيئة'],
+          spiritual: ['أدب المناظرة والإنصاف'],
+          encyclopedic: ['الجمع بين اللغة والحديث والفقه']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'يُميّز بين مذهبه القديم (في العراق) ومذهبه الجديد (في مصر) عند نسبة الفتاوى إليه.',
+        principle: { topic: 'أدب المناظرة وطلب الحق (نص حرفي موثّق)', keywords: ['أصول الفقه', 'الاستدلال', 'تغير الفتوى', 'الخلاف', 'المناظرة'], summary: '«ما ناظرت أحداً قط على الغلبة إلا على الحق.» (أي على إظهار الحق وبيانه لا الانتصار للنفس).', source: 'آداب الشافعي ومناقبه لابن أبي حاتم، ص 68؛ وسير أعلام النبلاء، ج 10، ص 29' }, verbatimVerified: true
+      },
+      {
+        id: 'ghazali',
+        name: 'أبو حامد محمد بن محمد الغزالي',
+        shortName: 'أبو حامد الغزالي',
+        madhhab: 'الشافعي',
+        rank: 'حجة الإسلام وفقيه أصولي ومربٍّ روحي',
+        deathYearNum: 505,
+        deathHijri: '505 هـ',
+        century: 'القرنان 5–6 هـ',
+        city: 'خراسان والشام (طوس / دمشق)',
+        era: 'synthesis',
+        eraLabel: 'التحقيق والمتأخرون (ق 5–13 هـ)',
+        domains: ['ethics', 'usul', 'maqasid'],
+        spotlight: 'الجمع بين الفقه والتزكية وربط الدنيا بالآخرة',
+        humanBridge: 'حوّل العبادات والمعاملات من حركات ظاهرية جافة إلى حياة قلبية وأخلاقية متكاملة، وأرّخ لبدايات تقسيم مقاصد الضروريات الخمس.',
+        teachers: ['إمام الحرمين الجويني'],
+        students: ['أبو بكر بن العربي'],
+        books: [
+          { title: 'إحياء علوم الدين', note: 'أعظم عمل جامع بين الفقه وأعمال القلوب' },
+          { title: 'المستصفى من علم الأصول', note: 'عمدة أصول الفقه والمقاصد' }
+        ],
+        matrix: {
+          fiqh: ['فقه العبادات والمعاملات بروح التزكية'],
+          usul: ['المستصفى وضبط المصالح الضرورية'],
+          spiritual: ['الجمع بين الفقه والتزكية', 'علاج أمراض القلوب'],
+          encyclopedic: ['الفلسفة والأصول والتصوف المنضبط']
+        },
+        shieldStatus: 'context',
+        shieldNote: 'تُراجع الأحاديث الواردة في «الإحياء» مع تخريجات الحافظ العراقي وابن السبكي.',
+        principle: { topic: 'حفظ الضروريات الخمس وتعريف المصلحة (نص حرفي موثّق)', keywords: ['التزكية', 'القلوب', 'الأخلاق', 'المقاصد', 'المصالح'], summary: '«المحافظة على مقصود الشرع، ومقصود الشرع من الخلق خمسة، وهو أن يحفظ عليهم دينهم ونفسهم وعقلهم ونسلهم ومالهم.»', source: 'المستصفى من علم الأصول للغزالي، ج 1، ص 287 (المكتبة الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'nawawi',
+        name: 'أبو زكريا يحيى بن شرف النووي',
+        shortName: 'الإمام النووي',
+        madhhab: 'الشافعي',
+        rank: 'محرر المذهب الشافعي وحافظ حديثي',
+        deathYearNum: 676,
+        deathHijri: '676 هـ',
+        century: 'القرن 7 هـ',
+        city: 'دمشق، الشام',
+        era: 'synthesis',
+        eraLabel: 'التحقيق والمتأخرون (ق 5–13 هـ)',
+        domains: ['hadith', 'ethics', 'comparative'],
+        spotlight: 'تحرير المذهب والحديث والجمع بين الفقه والورع',
+        humanBridge: 'عاش زاهداً قريباً من الناس، وصنع توازناً مذهلاً بين الدقة القانونية في تحرير المذهب والصفاء الأخلاقي والتربوي في رياض الصالحين.',
+        teachers: ['كمال الدين إسحاق المغربي'],
+        students: ['ابن العطار', 'تاج الدين الفزاري'],
+        books: [
+          { title: 'المجموع شرح المهذب', note: 'درة الفقه المقارن وتحرير المذاهب' },
+          { title: 'رياض الصالحين', note: 'مرجع التربية والأخلاق المقبول عبر التاريخ' },
+          { title: 'منهاج الطالبين', note: 'العمدة في تحرير الفقه الشافعي' }
+        ],
+        matrix: {
+          fiqh: ['الفقه المقارن', 'تحرير المذهب الشافعي'],
+          usul: ['تحرير الأدلة ونقل الإجماع والخلاف'],
+          spiritual: ['الجمع بين الفقه والتزكية', 'التربية السلوكية'],
+          encyclopedic: ['العالم الموسوعي (حديث وفقه ولغة)']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'مرجعه الأساسي في الفقه المقارن هو «المجموع»، وفي المعتمد الشافعي «منهاج الطالبين».',
+        principle: { topic: 'نزاهة المفتي وضوابط الفتوى (موثّق بالجزء والصفحة)', keywords: ['التزكية', 'الأخلاق', 'الحديث', 'الخلاف', 'الفتوى'], summary: 'شدّد في آداب المفتي على مسؤولية الفتوى ونزاهة المفتي، وقيد أخذ الأجرة عليها إذا تعينت وكان للمفتي كفاية في ماله بقوله: «فيحرم على الصحيح».', source: 'المجموع شرح المهذب للنووي، ج 1، ص 40–41، وص 77 (المكتبة الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'suyuti',
+        name: 'جلال الدين عبد الرحمن بن أبي بكر السيوطي',
+        shortName: 'جلال الدين السيوطي',
+        madhhab: 'الشافعي',
+        rank: 'حافظ وموسوعي ومجدد للقرن التاسع',
+        deathYearNum: 911,
+        deathHijri: '911 هـ',
+        century: 'القرنان 9–10 هـ',
+        city: 'القاهرة، مصر',
+        era: 'synthesis',
+        eraLabel: 'التحقيق والمتأخرون (ق 5–13 هـ)',
+        domains: ['usul', 'hadith', 'comparative'],
+        spotlight: 'الموسوعية والجمع التراثي وتيسير المتون',
+        humanBridge: 'حفظ للأمة آلاف العلوم في كتب منظمة ميسّرة شملت التفسير، والحديث، واللغة، والقواعد الفقهية، فكان جسراً معرفياً للأجيال بعده.',
+        teachers: ['شرف الدين المناوي', 'علم الدين البلقيني'],
+        students: ['الداودي', 'ابن إياس'],
+        books: [
+          { title: 'الإتقان في علوم القرآن', note: 'أشمل مرجع ميسّر في علوم القرآن' },
+          { title: 'الأشباه والنظائر', note: 'من أعمدة القواعد الفقهية الشافعية' },
+          { title: 'تدريب الراوي', note: 'عمدة مصطلح الحديث' }
+        ],
+        matrix: {
+          fiqh: ['تحرير القواعد والأشباه والنظائر'],
+          usul: ['علوم القرآن والحديث وأصول التفسير'],
+          spiritual: ['خدمة العلم وتيسيره للمتعلمين'],
+          encyclopedic: ['العالم الموسوعي', 'حفظ التراث الإسلامي']
+        },
+        shieldStatus: 'context',
+        shieldNote: 'لغزارة إنتاجه، يُنصح بتحري الطبعات المحقّقة لكتبه ومراجعة تصحيحات الحديث في مؤلفاته.',
+        principle: { topic: 'القواعد الخمس الجامعة (نص حرفي موثّق)', keywords: ['الموسوعية', 'القواعد', 'علوم القرآن', 'التراث'], summary: 'يرجع الفقه كله عنده إلى خمس قواعد كبرى: «الأمور بمقاصدها»، «اليقين لا يزال بالشك»، «المشقة تجلب التيسير»، «الضرر يزال»، «العادة محكمة».', source: 'الأشباه والنظائر للسيوطي، الكتاب الأول، ص 5–8 (المكتبة الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'zuhayli',
+        name: 'وهبة مصطفى الزحيلي',
+        shortName: 'وهبة الزحيلي',
+        madhhab: 'الشافعي',
+        rank: 'فقيه مقارن وموسوعي معاصر',
+        deathYearNum: 1436,
+        deathHijri: '1436 هـ',
+        century: 'العصر الحديث',
+        city: 'دمشق، سوريا',
+        era: 'modern',
+        eraLabel: 'المحدثون والمعاصرون',
+        domains: ['comparative', 'transactions', 'family', 'maqasid'],
+        spotlight: 'الفقه المقارن المعاصر والموسوعات الحديثة',
+        humanBridge: 'صاغ الفقه الإسلامي في موسوعات معاصرة سلسة تراعي المذاهب الأربعة والنوازل الدولية والمالية والطبية دون تعصب.',
+        teachers: ['محمد هاشم الخطيب', 'مصطفى السباعي', 'علي الخفيف'],
+        students: ['باحثو المجامع الفقهية وجامعة دمشق'],
+        books: [
+          { title: 'الفقه الإسلامي وأدلته (11 مجلداً)', note: 'أوسع موسوعة مقارنة معاصرة ميسّرة' },
+          { title: 'أصول الفقه الإسلامي', note: 'مرجع جامعي منضبط' },
+          { title: 'التفسير المنير', note: 'تفسير وسطي يربط العقيدة بالفقه والسلوك' }
+        ],
+        matrix: {
+          fiqh: ['الفقه المقارن المعاصر', 'النوازل الدولية والمالية'],
+          usul: ['أصول الفقه المقارن والمقاصد'],
+          spiritual: ['التيسير الوسطي والبعد عن التعصب'],
+          encyclopedic: ['الموسوعية الفقهية والتفسيرية الحديثة']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'مرجعه الأساسي في المقارنة بين المذاهب هو «الفقه الإسلامي وأدلته» (نسخته المنقحة).',
+        principle: { topic: 'منهج المقارنة المذهبية وضبط الأدلة (توثيق الطبعة والجزء)', keywords: ['الفقه المقارن', 'المعاملات', 'الأسرة', 'النوازل', 'التيسير'], summary: 'تأصيل المنهج الفقهي المقارن الشامل للأدلة الشرعية والآراء المذهبية والنظريات الفقهية وتخريج الأحاديث وتحقيقها دون تعصب.', source: 'الفقه الإسلامي وأدلته لوهبة الزحيلي، ج 1، ص 15 (مقدمات)، ط. دار الفكر بدمشق (ط 4 المنقحة المعدّلة، 10 مجلدات + ج 11 الفهارس، 7721 صفحة — الشاملة)' }, verbatimVerified: true
+      },
+
+      // === الحنبلي (5) ===
+      {
+        id: 'ahmad',
+        name: 'أحمد بن محمد بن حنبل الشيباني',
+        shortName: 'أحمد بن حنبل',
+        madhhab: 'الحنبلي',
+        rank: 'مؤسس المذهب وإمام أهل السنة',
+        deathYearNum: 241,
+        deathHijri: '241 هـ',
+        century: 'القرن 3 هـ',
+        city: 'بغداد، العراق',
+        era: 'founding',
+        eraLabel: 'التأسيس (ق 2–3 هـ)',
+        domains: ['hadith', 'ethics'],
+        spotlight: 'الثبات على الأثر والورع ودقة الفتوى',
+        humanBridge: 'عُرف بتعدد رواياته مراعاةً لاختلاف أحوال السائلين، وبزهده وثباته على حرية الضمير العلمي بعيداً عن طلب الشهرة والمنصب.',
+        teachers: ['الإمام الشافعي', 'سفيان بن عيينة'],
+        students: ['البخاري', 'مسلم', 'أبو داود'],
+        books: [
+          { title: 'المسند', note: 'أضخم دواوين السنة المسندة' },
+          { title: 'الزهد', note: 'في تربية النفس والاعتدال الروحي' },
+          { title: 'مسائل الإمام أحمد', note: 'سجل فقهه العملي المتنوع' }
+        ],
+        matrix: {
+          fiqh: ['تعدد الروايات مراعاة لحال السائل'],
+          usul: ['تقديم النص الصحيح والأثر'],
+          spiritual: ['الورع والزهد المتوازن', 'الاحتياط في التكفير'],
+          encyclopedic: ['إمام الحديث والرواية']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'تُنسب إلى الإمام روايات متعددة؛ لا يُجزم بقول واحد إلا بعد مراجعة المعتمد عند محققي المذهب.',
+        principle: { topic: 'سعة الخلاف وعدم إلزام الناس بمذهب واحد (نص حرفي موثّق)', keywords: ['الورع', 'الحديث', 'الخلاف', 'التنوع', 'الفتوى'], summary: 'نقل عنه المروذي: «لا ينبغي للفقيه أن يحمل الناس على مذهبه، ولا يشدد عليهم.»', source: 'الآداب الشرعية لابن مفلح، ج 1، ص 189 (الجامع لعلوم الإمام أحمد - أصول الفقه، ج 5، ص 139)' }, verbatimVerified: true
+      },
+      {
+        id: 'ibn-qudama',
+        name: 'موفق الدين عبد الله بن أحمد ابن قدامة المقدسي',
+        shortName: 'ابن قدامة المقدسي',
+        madhhab: 'الحنبلي',
+        rank: 'محقق المذهب وإمام الفقه المقارن',
+        deathYearNum: 620,
+        deathHijri: '620 هـ',
+        century: 'القرنان 6–7 هـ',
+        city: 'دمشق، الشام',
+        era: 'synthesis',
+        eraLabel: 'التحقيق والمتأخرون (ق 5–13 هـ)',
+        domains: ['comparative', 'usul', 'ethics'],
+        spotlight: 'الفقه المقارن وإنصاف المخالف وعرض الخلاف بأدب',
+        humanBridge: 'حوّل الخلاف الفقهي من مصدر للتشاحن إلى ثروة معرفية في «المغني»، فيعرض أقوال المذاهب الأربعة بأقوى أدلتها بأدب رفيع.',
+        teachers: ['عبد القادر الجيلاني', 'ابن الجوزي'],
+        students: ['الضياء المقدسي'],
+        books: [
+          { title: 'المغني', note: 'أعدل موسوعة في الفقه المقارن بين المذاهب' },
+          { title: 'روضة الناظر', note: 'مرجع رصين في أصول الفقه' },
+          { title: 'مختصر منهاج القاصدين', note: 'تهذيب متوازن لكتب السلوك' }
+        ],
+        matrix: {
+          fiqh: ['الفقه المقارن والخلاف العالي'],
+          usul: ['روضة الناظر وأصول الفقه'],
+          spiritual: ['أدب الخلاف ورحابة الصدر', 'تهذيب السلوك'],
+          encyclopedic: ['الموازنة بين المذاهب الأربعة']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'مرجعه الأساسي في الفقه المقارن «المغني» وهو محل ثقة لدى علماء المذاهب الأربعة كافة.',
+        principle: { topic: 'الإجماع والاختلاف الفقهي المعتبر (نص حرفي موثّق)', keywords: ['الفقه المقارن', 'الخلاف', 'الإنصاف', 'الأدب', 'الإجماع'], summary: '«اتفاقهم حجة قاطعة، واختلافهم رحمة واسعة.» (في سياق اختلاف أئمة الفقه المعتبر في الفروع).', source: 'مقدمة المغني لابن قدامة المقدسي (المكتبة الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'ibn-rajab',
+        name: 'زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي',
+        shortName: 'ابن رجب الحنبلي',
+        madhhab: 'الحنبلي',
+        rank: 'حافظ وفقيه قواعد ومربٍّ روحاني',
+        deathYearNum: 795,
+        deathHijri: '795 هـ',
+        century: 'القرن 8 هـ',
+        city: 'دمشق، الشام',
+        era: 'synthesis',
+        eraLabel: 'التحقيق والمتأخرون (ق 5–13 هـ)',
+        domains: ['ethics', 'hadith', 'usul'],
+        spotlight: 'فقه القواعد والرقائق والوعظ الرصين',
+        humanBridge: 'جمع بين تخريج الفروع على القواعد الفقهية الدقيقة، والوعظ القلبي الهادئ الرصين الذي يزكي النفوس دون تهويل أو غلو.',
+        teachers: ['ابن القيم الجوزية', 'ابن مفلح'],
+        students: ['ابن اللحام', 'أحمد بن نصر الله'],
+        books: [
+          { title: 'جامع العلوم والحكم', note: 'أفضل شرح تربوي وفقهي للأربعين النووية' },
+          { title: 'القواعد الفقهية', note: 'مرجع بارع في تخريج الفروع على الأصول' },
+          { title: 'لطائف المعارف', note: 'في التزكية ومواسم الطاعات' }
+        ],
+        matrix: {
+          fiqh: ['القواعد الفقهية وتخريج الفروع'],
+          usul: ['فهم معاني الأحاديث الجامعة'],
+          spiritual: ['التزكية والرقائق الرصينة', 'الاعتدال في الوعظ'],
+          encyclopedic: ['الجمع بين الحديث والفقه والسلوك']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'مرجعه الأساسي في التربية وفهم السنة «جامع العلوم والحكم».',
+        principle: { topic: 'ميزان الأعمال في الظاهر والباطن (نص حرفي موثّق)', keywords: ['القواعد', 'التزكية', 'الحديث', 'الأخلاق', 'النية'], summary: '«هذا الحديث أصل عظيم من أصول الإسلام وهو كالميزان للأعمال في ظاهرها، كما أن حديث إنما الأعمال بالنيات ميزان للأعمال في باطنها.»', source: 'جامع العلوم والحكم لابن رجب الحنبلي، ج 1، ص 176 (المكتبة الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'buhuti',
+        name: 'منصور بن يونس بن صلاح الدين البهوتي',
+        shortName: 'منصور البهوتي',
+        madhhab: 'الحنبلي',
+        rank: 'خاتمة المحققين في المذهب الحنبلي',
+        deathYearNum: 1051,
+        deathHijri: '1051 هـ',
+        century: 'القرن 11 هـ',
+        city: 'القاهرة، مصر',
+        era: 'synthesis',
+        eraLabel: 'التحقيق والمتأخرون (ق 5–13 هـ)',
+        domains: ['hadith', 'transactions', 'family'],
+        spotlight: 'تحقيق المتون الحنبلية وضبط المعتمد في الفتوى',
+        humanBridge: 'أرسى اللغة الفقهية المحررة الدقيقة للمذهب الحنبلي في مصر والعالم الإسلامي، مما منع الفوضى والتناقض في نقل أحكام المذهب.',
+        teachers: ['يحيى بن موسى الحجاوي', 'مرعي الكرمي'],
+        students: ['محمد الخلوتي', 'عثمان بن قائد'],
+        books: [
+          { title: 'كشاف القناع عن متن الإقناع', note: 'أوسع شروح المعتمد الحنبلي' },
+          { title: 'الروض المربع', note: 'المتن التعليمي الأكثر تداولاً في المذهب' },
+          { title: 'شرح منتهى الإرادات', note: 'مرجع الإفتاء الدقيق في المعاملات والأسرة' }
+        ],
+        matrix: {
+          fiqh: ['تحقيق المذهب الحنبلي', 'المعاملات والأسرة'],
+          usul: ['ضبط المعتمد وترتيب الأولويات'],
+          spiritual: ['الأمانة العلمية والتواضع في التدريس'],
+          encyclopedic: ['تحرير المتون الفقهية وتنقيحها']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'اعتماد «البهوتي» في المذهب الحنبلي يصحّح الخلط الشائع ويضبط المعتمد في الفتوى.',
+        principle: { topic: 'تحرير المعتمد وضبط نقل المذهب (نص حرفي موثّق)', keywords: ['تحقيق المتون', 'تحقيق التراث', 'المعاملات', 'الأسرة'], summary: 'صنّف شرحه لمنتهى الإرادات والإقناع لكي يـ«بيّن المعتمد من المواضع التي تعارض فيها كلامه وما خالف فيه المنتهى».', source: 'كشاف القناع عن متن الإقناع للبهوتي، مقدمة الكتاب ص 15، ط. وزارة العدل السعودية (1421–1429 هـ، 15 جزءاً) وط. هلال مصيلحي بالرياض (6 أجزاء — الشاملة)' }, verbatimVerified: true
+      },
+      {
+        id: 'saadi',
+        name: 'عبد الرحمن بن ناصر السعدي',
+        shortName: 'عبد الرحمن السعدي',
+        madhhab: 'الحنبلي',
+        rank: 'مفسّر وفقيه ميسّر ومربٍّ معاصر',
+        deathYearNum: 1376,
+        deathHijri: '1376 هـ',
+        century: 'القرن 14 هـ',
+        city: 'عنيزة، نجد',
+        era: 'modern',
+        eraLabel: 'المحدثون والمعاصرون',
+        domains: ['ethics', 'maqasid', 'family'],
+        spotlight: 'التيسير التربوي والتفسير العملي وتبسيط الأحكام',
+        humanBridge: 'قرّب القرآن والفقه بأسلوب واضح رحيم يجمع بين الفهم والعمل وبث الأمل والطمأنينة في قلب القارئ البسيط وطالب العلم.',
+        teachers: ['إبراهيم بن حمد بن جاسر', 'صالح العثمان القاضي'],
+        students: ['محمد بن صالح العثيمين', 'عبد الله البسام'],
+        books: [
+          { title: 'تيسير الكريم الرحمن في تفسير كلام المنان', note: 'تفسير تربوي ميسّر واسع القبول' },
+          { title: 'القواعد والأصول الجامعة', note: 'تبسيط القواعد الفقهية والمقاصدية' },
+          { title: 'الوسائل المفيدة للحياة السعيدة', note: 'في التوازن النفسي والإيماني' }
+        ],
+        matrix: {
+          fiqh: ['فقه التيسير والأسرة والمعاملات'],
+          usul: ['القواعد الفقهية والأصول الجامعة'],
+          spiritual: ['التيسير التربوي', 'البعد النفسي وبث الأمل'],
+          encyclopedic: ['التفسير العملي الميسر']
+        },
+        shieldStatus: 'verified',
+        shieldNote: 'مرجعه الأساسي في التفسير «تيسير الكريم الرحمن» وفي التربية النفسية «الوسائل المفيدة».',
+        principle: { topic: 'قاعدة التيسير ونفي الحرج والحياة الطيبة (نص حرفي موثّق)', keywords: ['التيسير', 'التفسير', 'التربية', 'النفس', 'الأمل'], summary: '«ويؤخذ من هنا قاعدة التيسير، ونفي الحرج في أمور الدين كلها.» — وفي رسالته في الطمأنينة النفسية: «فمنهم من أصاب كثيرا منها فعاش عيشة هنيئة، وحيي حياة طيبة».', source: 'تيسير الكريم الرحمن، تح. اللويحق، مؤسسة الرسالة (ط 1، 1420 هـ / 2000 م، مجلد واحد — الشاملة)؛ والوسائل المفيدة للحياة السعيدة، ص 12' }, verbatimVerified: true
+      }
+    ];
+
+    const DOMAIN_LABELS = {
+      transactions: 'معاملات مالية واقتصاد',
+      family: 'أسرة وأحوال شخصية',
+      governance: 'قضاء وسياسة شرعية',
+      maqasid: 'مقاصد ونوازل العصر',
+      ethics: 'تزكية النفس والتربية',
+      comparative: 'فقه مقارن وخلاف عالٍ',
+      usul: 'أصول الفقه والاستدلال',
+      hadith: 'حديث وتحقيق متون'
+    };
+
+    const MADHHAB_CLASSES = {
+      'الحنفي': 'madhhab-hanafi',
+      'المالكي': 'madhhab-maliki',
+      'الشافعي': 'madhhab-shafii',
+      'الحنبلي': 'madhhab-hanbali'
+    };
+
+    let state = {
+      activeTab: 'guide',
+      search: '',
+      madhhab: 'all',
+      era: 'all',
+      domain: 'all',
+      onlySaved: false,
+      savedIds: loadSavedIds(),
+      compareIds: [],
+      guideType: 'all',
+      guideMadhhab: 'all',
+      guideEra: 'all',
+      reviewLog: []
+    };
+
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem('atlas20_saved_scholars');
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistSavedIds() {
+      try {
+        localStorage.setItem('atlas20_saved_scholars', JSON.stringify(state.savedIds));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function normalizeArabic(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, '') // diacritics
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .trim();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function copyVerifiedCard(s) {
+      const statusLabel = s.verbatimVerified ? (s.shieldStatus === 'context' ? 'موثّق المصدر — يُراعى سياقه الكامل' : 'موثّق الطبعة/الجزء/الصفحة — بانتظار اعتماد اللجنة الثلاثية') : 'مبدأ مستخلص — بانتظار تدقيق الجزء والصفحة';
+      const cardText = [
+        `📌 بطاقة موثّقة من أطلس العلماء الوسطيين`,
+        `العالم: ${s.shortName} (${s.madhhab} • ${s.century})`,
+        `بصمة التميز: ${s.spotlight}`,
+        `المبدأ الموثّق: ${s.principle.summary}`,
+        `المصدر: ${s.principle.source}`,
+        `حالة التوثيق: ${statusLabel}`,
+        `تنبيه: هذه بطاقة نموذجية للمراجعة وليست فتوى شخصية؛ تُراجع النصوص الحرفية مع الجزء والصفحة قبل الإطلاق.`
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cardText).then(() => {
+          showToast('تم نسخ البطاقة الموثّقة للمشاركة (واتساب/منصات)');
+        }).catch(() => fallbackCopy(cardText));
+      } else {
+        fallbackCopy(cardText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ البطاقة الموثّقة للمشاركة (واتساب/منصات)');
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي في هذا المتصفح');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function updateStats() {
+      const totalBooks = SCHOLARS.reduce((sum, s) => sum + s.books.length, 0);
+      document.getElementById('stat-books-hero').textContent = totalBooks;
+      document.getElementById('saved-count').textContent = state.savedIds.length;
+    }
+
+    function renderGuideResults() {
+      const box = document.getElementById('guide-results');
+      const summary = document.getElementById('guide-summary');
+
+      const matched = SCHOLARS.filter((s) => {
+        if (state.guideType !== 'all' && !s.domains.includes(state.guideType)) return false;
+        if (state.guideMadhhab !== 'all' && s.madhhab !== state.guideMadhhab) return false;
+        if (state.guideEra !== 'all' && s.era !== state.guideEra) return false;
+        return true;
+      });
+
+      const showList = state.guideType === 'all' && state.guideMadhhab === 'all' && state.guideEra === 'all'
+        ? [SCHOLARS[0], SCHOLARS[8], SCHOLARS[12], SCHOLARS[16]] // Balanced showcase of 1 per madhhab
+        : matched;
+
+      summary.textContent = (state.guideType === 'all' && state.guideMadhhab === 'all' && state.guideEra === 'all')
+        ? 'نماذج متوازنة (عالم من كل مذهب) — اختر نوع الفتوى بالأعلى لتصفية أدق'
+        : `تم ترشيح ${matched.length} عالماً راسخاً مطابقاً لمعايير البحث`;
+
+      if (showList.length === 0) {
+        box.innerHTML = `<div class="md:col-span-2 rounded-xl border border-[#E7E0D2] bg-[#FAF8F3] p-6 text-center text-sm text-[#5A6560]">لا يوجد تطابق دقيق لهذا التقاطع؛ جرّب اختيار «جميع المذاهب الأربعة» أو «جميع العصور».</div>`;
+        return;
+      }
+
+      box.innerHTML = showList.map((s) => {
+        const mClass = MADHHAB_CLASSES[s.madhhab];
+        return `
+          <article class="rounded-2xl border border-[#E7E0D2] bg-[#FAF8F3] p-4 flex flex-col justify-between card-hover cursor-pointer" data-guide-open="${s.id}">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${mClass}">${s.madhhab}</span>
+                <span class="text-[11px] text-[#6B7570]">${s.century} • ${s.city}</span>
+              </div>
+              <h4 class="font-amiri text-xl font-bold text-[#0F4C4C] mb-1">${s.shortName}</h4>
+              <p class="text-xs font-semibold text-[#8A5D12] mb-1.5">لماذا هو الأنسب؟ ${s.spotlight}</p>
+              <p class="text-xs text-[#4E5A54] leading-relaxed mb-3">${s.humanBridge}</p>
+            </div>
+            <div class="pt-2.5 border-t border-[#E6DEC9] flex items-center justify-between gap-2 text-xs">
+              <span class="text-[#5A6560] truncate">المرجع: <strong class="text-[#1E2421]">${s.books[0].title}</strong></span>
+              <span class="text-[#0F4C4C] font-medium shrink-0">عرض البطاقة ←</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      box.querySelectorAll('[data-guide-open]').forEach((el) => {
+        el.addEventListener('click', () => openModal(el.getAttribute('data-guide-open')));
+      });
+    }
+
+    const MODERN_TERM_BRIDGE = [
+      {
+        triggers: ['قرض', 'كريدي', 'سلف', 'دين', 'رهن', 'بنك', 'فائده', 'تمويل', 'اسهم', 'بورصه', 'شركه', 'عقد', 'مرابحه', 'ربا', 'تجاره', 'بيع', 'شرا', 'ربح', 'زكاه'],
+        classical: 'فقه المعاملات المالية والعقود والمصالح',
+        mapKeywords: ['المعاملات', 'العقود', 'الاقتصاد', 'التجارة'],
+        councilHint: true,
+        note: 'يربط النظام مصطلحات التمويل الحديثة بباب «المعاملات والعقود»؛ وفي العقود المصرفية المركّبة يُرجع أيضاً لقرارات مجمع الفقه الإسلامي الدولي.'
+      },
+      {
+        triggers: ['تامين', 'تعويض'],
+        classical: 'التأمين التكافلي والتجاري ونظرية العقد',
+        mapKeywords: ['التأمين', 'المعاملات', 'العقود'],
+        councilHint: true,
+        note: 'المصطلح المقابل في التراث المعاصر هو «التأمين التكافلي والتجاري» مع الرجوع لشروط وضوابط المجمع الفقهي الإسلامي.'
+      },
+      {
+        triggers: ['طلاق', 'زواج', 'نفقه', 'حضانه', 'ميراث', 'اسره', 'حقوق المراه', 'ابناء', 'تربيه الابناء', 'مرا', 'راجل', 'ولاد', 'خصام', 'عائله', 'عرس'],
+        classical: 'فقه الأسرة والأحوال الشخصية والمقاصد الاجتماعية',
+        mapKeywords: ['الأسرة', 'الأحوال الشخصية', 'التربية'],
+        councilHint: false,
+        note: 'يربط النظام هذه الكلمات اليومية بباب «الأحوال الشخصية ونظام الأسرة ومقاصدها».'
+      },
+      {
+        triggers: ['قلق', 'اكتئاب', 'وسواس', 'حزن', 'توتر', 'ياس', 'ضيق', 'نفسيه', 'توبه', 'امل', 'خوف', 'حيره', 'هم', 'مهموم', 'ذنب'],
+        classical: 'التزكية وأعمال القلوب والتوازن النفسي الإيماني',
+        mapKeywords: ['التزكية', 'القلوب', 'النفس', 'الأمل', 'الأخلاق'],
+        councilHint: false,
+        note: 'تُعالج هذه الحالات في التراث الإسلامي ضمن باب «التزكية والرقائق وأعمال القلوب» (مع التذكير بعدم الاستغناء عن المختص الطبي عند الحاجة).'
+      },
+      {
+        triggers: ['ضريبه', 'ضرائب', 'ميزانيه', 'دوله', 'حكم', 'مظالم', 'جبايه', 'اداره'],
+        classical: 'فقه الخراج والسياسة الشرعية والمالية العامة',
+        mapKeywords: ['الخراج', 'الدولة', 'الضرائب', 'القضاء', 'السياسة الشرعية'],
+        councilHint: false,
+        note: 'المصطلح الفقهي المقابل للضرائب والمالية العامة هو «الخراج والسياسة الشرعية».'
+      },
+      {
+        triggers: ['جنسيه', 'اقامه', 'هجره', 'غرب', 'اوروبا', 'اقليه', 'اقليات', 'مواطنه', 'تعايش'],
+        classical: 'فقه المواطنة والتعايش والأقليات المسلمة',
+        mapKeywords: ['العهود', 'الدولة', 'الواقع'],
+        councilHint: true,
+        note: 'في مسائل الإقامة والجنسية والمعاملات في غير ديار الإسلام، يُرجع إلى «المجلس الأوروبي للإفتاء والبحوث».'
+      },
+      {
+        triggers: ['بتكوين', 'كريبتو', 'عمله رقميه', 'عملات رقميه', 'ذكاء اصطناعي', 'تلقيح', 'اجهاض', 'نقل اعضاء', 'تجميد'],
+        classical: 'نوازل طبية ورقمية مستجدة (خارج نطاق الكتب التراثية المفردة)',
+        mapKeywords: [],
+        councilHint: true,
+        note: 'هذه نازلة معاصرة لم يتناولها أئمة التاريخ بصورتها الحالية؛ يجب الرجوع فيها إلى الاجتهاد الجماعي في المجامع الفقهية المعتمدة.'
+      }
+    ];
+
+    function runRagSearch(queryText) {
+      const container = document.getElementById('rag-results');
+      const q = normalizeArabic(queryText);
+      if (!q) {
+        container.innerHTML = '';
+        return;
+      }
+
+      // Check Modern-to-Classical terminology bridge
+      const bridgeMatch = MODERN_TERM_BRIDGE.find(b => b.triggers.some(t => q.includes(t) || t.includes(q)));
+      let bridgeHtml = '';
+      if (bridgeMatch) {
+        bridgeHtml = `
+          <div class="rounded-2xl border border-[#C9DAF0] bg-[#EEF3FA] p-4 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[#1E4474]/10 text-[#1E4474] flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="languages" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xs sm:text-sm">
+              <div class="font-bold text-[#1E4474] mb-0.5">مفتاح المصطلح الحديث ← المقابل الفقهي: ${bridgeMatch.classical}</div>
+              <p class="text-[#2E4868] leading-relaxed">${bridgeMatch.note}</p>
+              ${bridgeMatch.councilHint ? `<button type="button" id="bridge-jump-councils" class="mt-2 px-3 py-1 rounded-lg bg-[#1E4474] text-white text-[11px] font-medium hover:opacity-90 transition">عرض المجامع الفقهية المعتمدة ←</button>` : ''}
+            </div>
+          </div>`;
+      }
+
+      const searchTerms = bridgeMatch ? [q, ...bridgeMatch.mapKeywords.map(k => normalizeArabic(k))] : [q];
+
+      const matches = (bridgeMatch && bridgeMatch.mapKeywords.length === 0) ? [] : SCHOLARS.filter((s) => {
+        const text = normalizeArabic([
+          s.principle.topic, s.principle.summary, s.principle.source,
+          ...s.principle.keywords, s.spotlight, s.shieldNote,
+          ...(s.matrix.fiqh || []), ...(s.matrix.usul || []), ...(s.matrix.spiritual || [])
+        ].join(' '));
+        return searchTerms.some(term => term && text.includes(term));
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = bridgeHtml + `
+          <div class="rounded-2xl border border-[#E6C5BE] bg-[#FDF4F2] p-5 flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-[#A93E2D]/10 text-[#9B3323] flex items-center justify-center shrink-0">
+              <i data-lucide="shield-alert" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-[#9B3323] mb-0.5">الحالة: غير ثابت في المصادر المفهرسة للعلماء الأفراد</div>
+              <h4 class="font-semibold text-sm text-[#7A2519] mb-1">لا يوجد مصدر تراثي مباشر لـ «${escapeHtml(queryText)}» في قاعدة العلماء العشرين</h4>
+              <p class="text-xs text-[#6E3B33] leading-relaxed">يرفض المدقق اختلاق فتوى أو نسبة رأي خارج المصادر المحقّقة؛ يُنصح بمراجعة قرارات المجامع الفقهية المعتمدة في هذه النازلة.</p>
+              <button type="button" id="rag-jump-councils" class="mt-2.5 px-3.5 py-1.5 rounded-lg bg-[#0F4C4C] text-white text-xs font-medium hover:bg-[#176666] transition">الانتقال إلى قسم المجامع والنوازل المعاصرة ←</button>
+            </div>
+          </div>`;
+        const bBtn = document.getElementById('bridge-jump-councils');
+        if (bBtn) bBtn.addEventListener('click', () => switchTab('councils'));
+        const jBtn = document.getElementById('rag-jump-councils');
+        if (jBtn) jBtn.addEventListener('click', () => switchTab('councils'));
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = bridgeHtml + matches.map((s) => {
+        const isContext = s.shieldStatus === 'context';
+        const badgeHtml = s.verbatimVerified
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EBF5F1] text-[#125846] border border-[#84C6AA]">نص حرفي موثّق بالجزء والصفحة ✓</span>`
+          : (isContext
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FBF3E4] text-[#8A5D12] border border-[#EDD7AD]">منقول بالمعنى — يحتاج سياقاً</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF8F3] text-[#5A6560] border border-[#DDD5C5]">مبدأ مستخلص — بانتظار تدقيق الجزء والصفحة</span>`);
+        return `
+          <article class="rounded-2xl border border-[#E7E0D2] bg-[#FAF8F3] p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button type="button" data-rag-open="${s.id}" class="font-amiri text-lg font-bold text-[#0F4C4C] hover:underline">${s.shortName}</button>
+                <span class="text-xs text-[#6B7570]">(${s.madhhab} • ${s.century})</span>
+              </div>
+              ${badgeHtml}
+            </div>
+            <p class="text-xs sm:text-sm text-[#2A332F] leading-relaxed">${s.principle.summary}</p>
+            <div class="text-[11px] text-[#5A6560] flex flex-wrap justify-between gap-2">
+              <span><strong>المصدر:</strong> ${s.principle.source}</span>
+              ${isContext ? `<span class="text-[#8A5D12]">تنبيه: ${s.shieldNote}</span>` : ''}
+            </div>
+          </article>`;
+      }).join('');
+
+      const bBtn = document.getElementById('bridge-jump-councils');
+      if (bBtn) bBtn.addEventListener('click', () => switchTab('councils'));
+      container.querySelectorAll('[data-rag-open]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.getAttribute('data-rag-open')));
+      });
+      lucide.createIcons();
+    }
+
+    function getFilteredScholars() {
+      const q = normalizeArabic(state.search);
+      return SCHOLARS.filter((s) => {
+        if (state.madhhab !== 'all' && s.madhhab !== state.madhhab) return false;
+        if (state.era !== 'all' && s.era !== state.era) return false;
+        if (state.domain !== 'all' && !s.domains.includes(state.domain)) return false;
+        if (state.onlySaved && !state.savedIds.includes(s.id)) return false;
+        if (q) {
+          const hay = [
+            s.name, s.shortName, s.madhhab, s.city, s.rank, s.spotlight, s.humanBridge,
+            ...s.books.map(b => b.title), ...s.teachers, ...s.students,
+            ...(s.matrix.fiqh || []), ...(s.matrix.usul || []), ...(s.matrix.spiritual || []), ...(s.matrix.encyclopedic || [])
+          ].join(' ');
+          if (!normalizeArabic(hay).includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('scholars-grid');
+      const empty = document.getElementById('empty-state');
+      const filtered = getFilteredScholars();
+      document.getElementById('results-summary').textContent = `عرض ${filtered.length} من أصل ${SCHOLARS.length} عالماً` + (state.onlySaved ? ' (المحفوظة)' : '');
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((s) => {
+        const isSaved = state.savedIds.includes(s.id);
+        const mClass = MADHHAB_CLASSES[s.madhhab];
+        return `
+          <article class="bg-white rounded-2xl border border-[#E7E0D2] p-5 flex flex-col justify-between card-hover cursor-pointer" data-open-id="${s.id}">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${mClass}">${s.madhhab}</span>
+                  <span class="text-[11px] text-[#6B7570]">ت ${s.deathHijri}</span>
+                </div>
+                <button type="button" data-save-id="${s.id}" aria-label="حفظ" class="p-1.5 rounded-lg border transition ${isSaved ? 'bg-[#F8F1E1] border-[#E6CE9D] text-[#8A5D12]' : 'border-transparent text-[#8A948F] hover:bg-[#F4F0E6]'}">
+                  <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <h3 class="font-amiri text-xl font-bold text-[#1A2E2B] mb-1">${s.shortName}</h3>
+              <p class="text-xs text-[#6B7570] flex items-center gap-1 mb-3"><i data-lucide="map-pin" class="w-3 h-3 text-[#B48738]"></i>${s.city}</p>
+              <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-3 mb-3">
+                <span class="block text-[10px] font-semibold text-[#8A5D12] mb-0.5">بصمة التميز</span>
+                <p class="text-xs font-semibold text-[#0F4C4C] leading-snug">${s.spotlight}</p>
+              </div>
+              <p class="text-xs text-[#4E5A54] leading-relaxed line-clamp-3 mb-3">${s.humanBridge}</p>
+            </div>
+            <div class="pt-3 border-t border-[#F0EAE0] flex items-center justify-between text-xs">
+              <button type="button" data-compare-id="${s.id}" class="compare-btn px-2 py-1 rounded-lg border text-[11px] font-medium transition ${state.compareIds.includes(s.id) ? 'bg-[#0F4C4C] text-white border-[#0F4C4C]' : 'bg-[#FAF8F3] text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C]'}">${state.compareIds.includes(s.id) ? 'مختار للمقارنة ✓' : '+ مقارنة'}</button>
+              <span class="text-[#0F4C4C] font-medium">عرض الكتل الست ←</span>
+            </div>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-id]').forEach(el => el.addEventListener('click', e => {
+        if (e.target.closest('[data-save-id]') || e.target.closest('[data-compare-id]')) return;
+        openModal(el.getAttribute('data-open-id'));
+      }));
+      grid.querySelectorAll('[data-save-id]').forEach(btn => btn.addEventListener('click', e => {
+        e.stopPropagation();
+        toggleSave(btn.getAttribute('data-save-id'));
+      }));
+      lucide.createIcons();
+    }
+
+    function renderTimeline(geoKey = 'all') {
+      const container = document.getElementById('timeline-container');
+      const groups = [
+        { key: 'founding', title: 'عصر التأسيس والتقعيد (القرنان 2–3 هـ)', desc: 'أئمة المذاهب الأربعة وتأسيس أصول الفقه والقضاء والرواية.' },
+        { key: 'synthesis', title: 'عصر التحقيق والجمع والمدارس الكبرى (القرون 5–13 هـ)', desc: 'الموسوعات الفقهية المقارنة، علم المقاصد، وتحقيق المعتمد وضبط العرف.' },
+        { key: 'modern', title: 'العصر الحديث والمعاصر (القرن 14–15 هـ)', desc: 'التجديد المقاصدي والاجتماعي والفقه المدني والتربية الإصلاحية.' }
+      ];
+
+      const matchGeo = (s) => {
+        if (geoKey === 'all') return true;
+        if (geoKey === 'تونس') return s.city.includes('تونس') || s.city.includes('الجزائر');
+        if (geoKey === 'الشام') return s.city.includes('الشام') || s.city.includes('دمشق') || s.city.includes('سوريا');
+        return s.city.includes(geoKey);
+      };
+
+      container.innerHTML = groups.map(g => {
+        const items = SCHOLARS.filter(s => s.era === g.key && matchGeo(s)).sort((a, b) => a.deathYearNum - b.deathYearNum);
+        if (!items.length) return '';
+        return `
+          <div class="bg-white rounded-2xl border border-[#E7E0D2] p-5 sm:p-6 shadow-sm">
+            <h3 class="font-amiri text-xl sm:text-2xl font-bold text-[#0F4C4C] mb-1">${g.title}</h3>
+            <p class="text-xs sm:text-sm text-[#5A6560] mb-4">${g.desc}</p>
+            <div class="border-r-2 border-[#0F4C4C]/25 pr-4 space-y-3">
+              ${items.map(s => `
+                <div class="relative bg-[#FAF8F3] rounded-xl border border-[#EDE6D8] p-3.5 flex flex-wrap items-center justify-between gap-2 card-hover cursor-pointer" data-tl-open="${s.id}">
+                  <span class="w-3 h-3 rounded-full bg-[#B48738] absolute -right-[23px] top-5 border-2 border-white"></span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                      <span class="text-xs font-bold text-[#0F4C4C]">ت ${s.deathHijri}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${MADHHAB_CLASSES[s.madhhab]}">${s.madhhab}</span>
+                      <span class="text-[11px] text-[#6B7570]">${s.city}</span>
+                    </div>
+                    <h4 class="font-amiri text-lg font-bold text-[#1E2421]">${s.shortName}</h4>
+                    <p class="text-xs text-[#5A6560]">${s.spotlight}</p>
+                  </div>
+                  <span class="text-xs font-medium text-[#0F4C4C]">معاينة ←</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('[data-tl-open]').forEach(el => el.addEventListener('click', () => openModal(el.getAttribute('data-tl-open'))));
+    }
+
+    function toggleSave(id) {
+      const s = SCHOLARS.find(x => x.id === id);
+      if (!s) return;
+      const idx = state.savedIds.indexOf(id);
+      if (idx >= 0) {
+        state.savedIds.splice(idx, 1);
+        showToast(`أُزيل ${s.shortName} من المحفوظة`);
+      } else {
+        state.savedIds.push(id);
+        showToast(`حُفظ ${s.shortName} للمراجعة`);
+      }
+      persistSavedIds();
+      updateStats();
+      renderGrid();
+      const btn = document.getElementById('modal-save-btn');
+      if (btn && btn.getAttribute('data-id') === id) {
+        const isSaved = state.savedIds.includes(id);
+        btn.textContent = isSaved ? 'محفوظ في قائمتك ✓' : 'حفظ للمراجعة';
+      }
+    }
+
+    function openModal(id) {
+      const s = SCHOLARS.find(item => item.id === id);
+      if (!s) return;
+      const modal = document.getElementById('scholar-modal');
+      const panel = document.getElementById('modal-panel');
+      const isSaved = state.savedIds.includes(s.id);
+      const dateSpan = s.birthDeath ? s.birthDeath : `توفي ${s.deathHijri} (${s.century})`;
+
+      const masteryHtml = s.masteryPoints ? `<ul class="mt-2.5 space-y-1 text-xs text-white/90 list-disc pr-4">${s.masteryPoints.map(p => `<li>${p}</li>`).join('')}</ul>` : '';
+      const methodHtml = s.methodologyPoints ? `<ul class="space-y-1.5 text-xs sm:text-sm text-[#45504B] list-disc pr-4 leading-relaxed">${s.methodologyPoints.map(p => `<li>${p}</li>`).join('')}</ul>` : `<p class="text-xs sm:text-sm text-[#45504B] leading-relaxed">${s.humanBridge}</p>`;
+
+      panel.innerHTML = `
+        <div class="px-5 py-4 border-b border-[#E7E0D2] bg-[#FAF8F3] flex items-start justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${MADHHAB_CLASSES[s.madhhab]}">${s.madhhab}</span>
+              <span class="text-xs text-[#6B7570]">${s.rank}</span>
+            </div>
+            <h2 class="font-amiri text-2xl sm:text-3xl font-bold text-[#0F4C4C]">${s.name}</h2>
+            <p class="text-xs text-[#5A6560] mt-1">${dateSpan} • ${s.city}</p>
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E9F2F1] text-[#0F4C4C] text-[10px] font-medium border border-[#C3DCD9]">
+                <i data-lucide="git-commit-horizontal" class="w-3 h-3"></i>
+                الإصدار 1.0 • مسودة بانتظار اعتماد اللجنة الثلاثية
+              </span>
+              <div class="inline-flex bg-white border border-[#DDD5C5] rounded-lg p-0.5 text-[10px]">
+                <button type="button" id="depth-general" class="px-2 py-0.5 rounded-md font-medium bg-[#0F4C4C] text-white transition">القارئ العام</button>
+                <button type="button" id="depth-student" class="px-2 py-0.5 rounded-md font-medium text-[#48544E] hover:text-[#0F4C4C] transition">طالب العلم</button>
+              </div>
+            </div>
+          </div>
+          <button id="close-modal" type="button" aria-label="إغلاق" class="p-2 rounded-xl text-[#6B7570] hover:bg-[#EAE3D5] transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="p-5 overflow-y-auto space-y-4 flex-1">
+          <div class="rounded-2xl bg-[#0F4C4C] text-white p-4 sm:p-5">
+            <span class="text-[11px] text-[#F1D599] block mb-1">2. بصمة التميز (لماذا نرجع إليه؟)</span>
+            <p class="font-amiri text-xl font-bold mb-1">${s.spotlight}</p>
+            <p class="text-xs sm:text-sm text-white/90 leading-relaxed">${s.humanBridge}</p>
+            ${masteryHtml}
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 bg-[#F4F0E6] p-1 rounded-xl border border-[#E7E0D2]">
+            <button type="button" data-mtab="method" class="modal-tab tab-active px-3 py-1.5 rounded-lg text-xs font-medium transition">3. المنهجية والمصفوفة</button>
+            <button type="button" data-mtab="lineage" class="modal-tab text-[#48544E] px-3 py-1.5 rounded-lg text-xs font-medium transition">4. السند والتزكية</button>
+            <button type="button" data-mtab="books" class="modal-tab text-[#48544E] px-3 py-1.5 rounded-lg text-xs font-medium transition">5. الخزانة الموثقة</button>
+            <button type="button" data-mtab="shield" class="modal-tab text-[#48544E] px-3 py-1.5 rounded-lg text-xs font-medium transition">6. درع الحماية</button>
+          </div>
+
+          <div data-mpanel="method" class="modal-panel-content space-y-3">
+            <div class="rounded-xl border border-[#E7E0D2] bg-[#FAF8F3] p-4">
+              <h4 class="text-xs font-semibold text-[#0F4C4C] mb-2">المنهجية الفكرية</h4>
+              ${methodHtml}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-3"><strong class="block text-[#0F4C4C] mb-1">البراعة الفقهية:</strong>${(s.matrix.fiqh || []).join(' • ')}</div>
+              <div class="rounded-xl bg-[#FAF8F3] border border-[#EDE6D8] p-3"><strong class="block text-[#0F4C4C] mb-1">العمق المقاصدي:</strong>${(s.matrix.usul || []).join(' • ')}</div>
+              <div class="rounded-xl bg-[#FBF6EC] border border-[#EDD7AD] p-3"><strong class="block text-[#8A5D12] mb-1">البعد الروحي والإنساني:</strong>${(s.matrix.spiritual || []).join(' • ')}</div>
+              <div class="rounded-xl bg-[#E9F2F1] border border-[#C8DFDC] p-3"><strong class="block text-[#125846] mb-1">الموسوعية والتكامل:</strong>${(s.matrix.encyclopedic || []).join(' • ')}</div>
+            </div>
+          </div>
+
+          <div data-mpanel="lineage" class="modal-panel-content hidden rounded-xl border border-[#E7E0D2] p-4 space-y-3 text-xs">
+            <div><strong class="block text-[#0F4C4C] mb-1.5">أبرز الشيوخ:</strong><div class="flex flex-wrap gap-1.5">${s.teachers.map(t => `<span class="px-2.5 py-1 rounded-lg bg-[#F4F0E6]">${t}</span>`).join('')}</div></div>
+            <div><strong class="block text-[#0F4C4C] mb-1.5">أبرز التلاميذ:</strong><div class="flex flex-wrap gap-1.5">${s.students.map(st => `<span class="px-2.5 py-1 rounded-lg bg-[#E9F2F1] text-[#0F4C4C]">${st}</span>`).join('')}</div></div>
+            ${s.endorsement ? `<div class="pt-2 border-t border-[#F0EAE0] text-[#45504B]"><strong>تزكية المؤسسات والعلماء:</strong> ${s.endorsement}</div>` : ''}
+          </div>
+
+          <div data-mpanel="books" class="modal-panel-content hidden rounded-xl border border-[#E7E0D2] p-4 space-y-2.5 text-xs">
+            ${s.books.map(b => {
+              const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(b.title + ' ' + s.shortName + ' طبعة محققة');
+              return `<div class="p-2.5 rounded-lg bg-[#FAF8F3] border border-[#EDE6D8] flex flex-wrap items-center justify-between gap-2"><div><strong class="text-[#1E2421] block">${b.title}</strong><span class="text-[#5A6560]">${b.note}</span></div><a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-[#C3DCD9] text-[#0F4C4C] hover:bg-[#E9F2F1] text-[11px] font-medium shrink-0 transition">ابحث عن النسخة المحققة ↗</a></div>`;
+            }).join('')}
+          </div>
+
+          <div data-mpanel="shield" class="modal-panel-content hidden space-y-3 text-xs sm:text-sm">
+            <div class="rounded-xl border border-[#EDD7AD] bg-[#FBF6EC] p-4 text-[#5B4520] leading-relaxed">
+              <strong class="block text-[#8A5D12] mb-1">تنبيه منهجي ومحرر المقولات:</strong>${s.shieldNote}
+            </div>
+            <div class="rounded-xl border border-[#E7E0D2] bg-white p-4 space-y-3">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <strong class="text-[#0F4C4C]">1. المبدأ الأساسي المستخلص:</strong>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5]">بانتظار تدقيق الجزء والصفحة</span>
+                </div>
+                <p class="text-[#35403B] leading-relaxed">${s.principle.summary}</p>
+                <span class="text-[11px] text-[#8A5D12] block mt-1">المصدر: ${s.principle.source}</span>
+              </div>
+              <div class="pt-3 border-t border-[#F0EAE0] grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="rounded-lg bg-[#FAF8F3] border border-[#EDE6D8] p-2.5">
+                  <strong class="block text-[#0F4C4C] mb-0.5">2. ضابط التعامل مع النوازل:</strong>
+                  <span class="text-[#4E5A54] leading-relaxed">${(s.matrix.usul || [])[0] || s.spotlight} — يُطبّق ضمن أصول المذهب ${s.madhhab} دون مخالفة القطعيات.</span>
+                </div>
+                <div class="rounded-lg bg-[#FAF8F3] border border-[#EDE6D8] p-2.5">
+                  <strong class="block text-[#8A5D12] mb-0.5">3. البعد الروحي والأخلاقي:</strong>
+                  <span class="text-[#4E5A54] leading-relaxed">${(s.matrix.spiritual || [])[0] || 'مراعاة التيسير والإنصاف وأدب الخلاف المعتبر'}.</span>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-[#F0EAE0] text-[11px] text-[#6B7570]">
+                <strong>حقول التدقيق النصي (قبل النشر العام):</strong> المحقق: قيد التثبيت • الطبعة ودار النشر: قيد التثبيت • الجزء/الصفحة: قيد التثبيت.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 py-1.5 bg-[#F4F0E6] border-t border-[#E7E0D2] text-[11px] text-[#5A6560] text-center">
+          الآراء الفقهية الفرعية متعددة ومعتبرة؛ هذا الأطلس يدلك على أهل العلم ولا يغني عن سؤال المفتي المؤهل في واقعتك الخاصة.
+        </div>
+        <div class="px-5 py-3 border-t border-[#E7E0D2] bg-[#FAF8F3] flex flex-wrap items-center justify-between gap-3">
+          <button id="modal-save-btn" data-id="${s.id}" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[#DDD5C5] bg-white text-[#48544E] hover:border-[#0F4C4C] transition">${isSaved ? 'محفوظ في قائمتك ✓' : 'حفظ للمراجعة'}</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="modal-share-card" type="button" class="px-3.5 py-2 rounded-xl border border-[#E6CE9D] bg-[#FBF6EC] text-[#8A5D12] text-xs font-medium hover:bg-[#F5E8CE] transition flex items-center gap-1.5">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span>نسخ بطاقة موثّقة</span>
+            </button>
+            <button id="modal-check-quote" type="button" class="px-4 py-2 rounded-xl bg-[#0F4C4C] text-white text-xs font-medium hover:bg-[#176666] transition">فحص في مدقق الفتاوى</button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      document.getElementById('close-modal').addEventListener('click', closeModal);
+      document.getElementById('modal-save-btn').addEventListener('click', () => toggleSave(s.id));
+      document.getElementById('modal-share-card').addEventListener('click', () => copyVerifiedCard(s));
+
+      const depthGen = document.getElementById('depth-general');
+      const depthStu = document.getElementById('depth-student');
+      function setDepth(mode) {
+        const isStudent = mode === 'student';
+        depthGen.className = isStudent
+          ? 'px-2 py-0.5 rounded-md font-medium text-[#48544E] hover:text-[#0F4C4C] transition'
+          : 'px-2 py-0.5 rounded-md font-medium bg-[#0F4C4C] text-white transition';
+        depthStu.className = isStudent
+          ? 'px-2 py-0.5 rounded-md font-medium bg-[#0F4C4C] text-white transition'
+          : 'px-2 py-0.5 rounded-md font-medium text-[#48544E] hover:text-[#0F4C4C] transition';
+        // In Student mode, jump directly to Methodology & Matrix tab; in General mode keep focus on top summary
+        const targetTab = isStudent ? 'method' : 'books';
+        panel.querySelectorAll('.modal-tab').forEach(b => {
+          b.classList.toggle('tab-active', b.getAttribute('data-mtab') === targetTab);
+          b.classList.toggle('text-[#48544E]', b.getAttribute('data-mtab') !== targetTab);
+        });
+        panel.querySelectorAll('.modal-panel-content').forEach(p => {
+          p.classList.toggle('hidden', p.getAttribute('data-mpanel') !== targetTab);
+        });
+        showToast(isStudent ? 'وضع طالب العلم: إبراز المنهجية والمصفوفة' : 'وضع القارئ العام: خلاصة مبسطة وخزانة الكتب');
+      }
+      depthGen.addEventListener('click', () => setDepth('general'));
+      depthStu.addEventListener('click', () => setDepth('student'));
+      document.getElementById('modal-check-quote').addEventListener('click', () => {
+        closeModal();
+        switchTab('guide');
+        const kw = s.principle.keywords[0] || s.shortName;
+        document.getElementById('rag-input').value = kw;
+        runRagSearch(kw);
+        document.getElementById('rag-input').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      panel.querySelectorAll('.modal-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-mtab');
+          panel.querySelectorAll('.modal-tab').forEach(b => {
+            b.classList.toggle('tab-active', b.getAttribute('data-mtab') === target);
+            b.classList.toggle('text-[#48544E]', b.getAttribute('data-mtab') !== target);
+          });
+          panel.querySelectorAll('.modal-panel-content').forEach(p => {
+            p.classList.toggle('hidden', p.getAttribute('data-mpanel') !== target);
+          });
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('scholar-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['guide', 'atlas', 'timeline', 'councils', 'charter'].forEach(name => {
+        document.getElementById(`view-${name}`).classList.toggle('hidden', name !== tab);
+        const btn = document.getElementById(`tab-${name}`);
+        btn.classList.toggle('tab-active', name === tab);
+        btn.classList.toggle('text-[#48544E]', name !== tab);
+      });
+      lucide.createIcons();
+    }
+
+    function updateMadhhabChips() {
+      document.querySelectorAll('.madhhab-chip').forEach(chip => {
+        const active = chip.getAttribute('data-madhhab') === state.madhhab;
+        chip.className = active
+          ? 'madhhab-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-[#0F4C4C] text-white border-[#0F4C4C]'
+          : 'madhhab-chip px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C]';
+      });
+    }
+
+    function resetAtlasFilters() {
+      state.search = ''; state.madhhab = 'all'; state.era = 'all'; state.domain = 'all'; state.onlySaved = false;
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-era').value = 'all';
+      document.getElementById('filter-domain').value = 'all';
+      updateMadhhabChips();
+      renderGrid();
+    }
+
+    function init() {
+      updateStats();
+      renderGuideResults();
+      renderGrid();
+      renderTimeline();
+      renderCouncils('all');
+
+      // Nav tabs
+      ['guide', 'atlas', 'timeline', 'councils', 'charter'].forEach(t => {
+        document.getElementById(`tab-${t}`).addEventListener('click', () => switchTab(t));
+      });
+
+      // Guide filters
+      document.getElementById('guide-fatwa-type').addEventListener('change', e => { state.guideType = e.target.value; renderGuideResults(); });
+      document.getElementById('guide-madhhab').addEventListener('change', e => { state.guideMadhhab = e.target.value; renderGuideResults(); });
+      document.getElementById('guide-era').addEventListener('change', e => { state.guideEra = e.target.value; renderGuideResults(); });
+      document.getElementById('guide-reset').addEventListener('click', () => {
+        state.guideType = 'all'; state.guideMadhhab = 'all'; state.guideEra = 'all';
+        document.getElementById('guide-fatwa-type').value = 'all';
+        document.getElementById('guide-madhhab').value = 'all';
+        document.getElementById('guide-era').value = 'all';
+        renderGuideResults();
+      });
+
+      document.querySelectorAll('.quick-need').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.guideType = btn.getAttribute('data-quick-type') || 'all';
+          state.guideMadhhab = btn.getAttribute('data-quick-madhhab') || 'all';
+          state.guideEra = btn.getAttribute('data-quick-era') || 'all';
+          document.getElementById('guide-fatwa-type').value = state.guideType;
+          document.getElementById('guide-madhhab').value = state.guideMadhhab;
+          document.getElementById('guide-era').value = state.guideEra;
+          renderGuideResults();
+        });
+      });
+
+      // RAG form
+      document.getElementById('rag-form').addEventListener('submit', e => { e.preventDefault(); runRagSearch(document.getElementById('rag-input').value); });
+      document.querySelectorAll('.rag-pill').forEach(p => p.addEventListener('click', () => {
+        const kw = p.textContent.trim();
+        document.getElementById('rag-input').value = kw;
+        runRagSearch(kw);
+      }));
+
+      // Atlas filters
+      document.getElementById('filter-search').addEventListener('input', e => { state.search = e.target.value; renderGrid(); });
+      document.getElementById('filter-era').addEventListener('change', e => { state.era = e.target.value; renderGrid(); });
+      document.getElementById('filter-domain').addEventListener('change', e => { state.domain = e.target.value; renderGrid(); });
+      document.querySelectorAll('.madhhab-chip').forEach(c => c.addEventListener('click', () => {
+        state.madhhab = c.getAttribute('data-madhhab'); updateMadhhabChips(); renderGrid();
+      }));
+      document.getElementById('toggle-saved').addEventListener('click', () => { state.onlySaved = !state.onlySaved; renderGrid(); });
+      document.getElementById('reset-filters').addEventListener('click', resetAtlasFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAtlasFilters);
+
+      // Charter review form
+      document.getElementById('review-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const item = {
+          scholar: document.getElementById('review-scholar').value.trim(),
+          source: document.getElementById('review-source').value.trim(),
+          note: document.getElementById('review-note').value.trim()
+        };
+        if (!item.scholar || !item.source || !item.note) return;
+        state.reviewLog.unshift(item);
+        document.getElementById('review-form').reset();
+        document.getElementById('review-log').innerHTML = state.reviewLog.map(it =>
+          `<div class="rounded-xl border border-[#E7E0D2] bg-[#FAF8F3] p-3 text-xs"><div class="font-semibold text-[#0F4C4C]">${escapeHtml(it.scholar)}</div><p class="text-[#45504B] mt-0.5">${escapeHtml(it.note)}</p><div class="text-[11px] text-[#8A5D12] mt-1">المصدر: ${escapeHtml(it.source)}</div></div>`
+        ).join('');
+        showToast('أُضيفت الملاحظة إلى سجل المراجعة المحلي');
+      });
+
+      document.getElementById('scholar-modal').addEventListener('click', e => { if (e.target.id === 'scholar-modal') closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+      lucide.createIcons();
+    }
+
+    const FIQH_COUNCILS = [
+      {
+        id: 'iifa-jeddah',
+        name: 'مجمع الفقه الإسلامي الدولي',
+        scope: 'دولي — تابع لمنظمة التعاون الإسلامي',
+        methodology: 'الاجتهاد الجماعي المقارن بين المذاهب الأربعة مع الاستعانة بخبراء الطب والاقتصاد والقانون.',
+        domains: ['المعاملات المالية والمصارف الإسلامية', 'التقنيات الطبية الحديثة والتلقيح الصناعي', 'حقوق الملكية الفكرية', 'النوازل المعاصرة والاقتصاد الرقمي'],
+        archiveNote: 'تُعتمد قراراته من الأرشيف الرسمي مع ذكر رقم الدورة والقرار.',
+        filterKeys: ['المالية', 'الطبية']
+      },
+      {
+        id: 'mwl-council',
+        name: 'المجمع الفقهي الإسلامي (رابطة العالم الإسلامي)',
+        scope: 'دولي — مكة المكرمة',
+        methodology: 'بحث النوازل المستجدة عبر أوراق عمل علمية محكّمة يصدر بعدها قرار جماعي مسبّب.',
+        domains: ['النوازل الطبية والعضوية', 'التأمين التكافلي والتجاري', 'القضايا الأسرية المستجدة'],
+        archiveNote: 'يُشترط توثيق رقم الدورة ونص القرار الكامل دون اجتزاء.',
+        filterKeys: ['المالية', 'الطبية', 'الوسطية']
+      },
+      {
+        id: 'ecfr-council',
+        name: 'المجلس الأوروبي للإفتاء والبحوث',
+        scope: 'إقليمي — فقه الجاليات والأقليات المسلمة',
+        methodology: 'فقه المآلات والموازنات والمقاصد في إطار المذاهب الأربعة مع احترام قوانين المواطنة.',
+        domains: ['فقه المواطنة والتعايش', 'نوازل الأسرة والميراث في بلاد الغرب', 'المعاملات المالية في البيئات غير الإسلامية'],
+        archiveNote: 'تُربط القرارات بظرفها المكاني وشروطها الاستثنائية.',
+        filterKeys: ['المواطنة', 'المالية', 'الوسطية']
+      },
+      {
+        id: 'algeria-hci',
+        name: 'المجلس الإسلامي الأعلى (الجزائر)',
+        scope: 'وطني — مرجعية وسطية ومالكية',
+        methodology: 'ترسيخ الوسطية المالكية والانفتاح الحضاري ومواجهة التطرف والفوضى الإفتائية.',
+        domains: ['الأسرة والمجتمع الجزائري', 'الأمن الفكري والوسطية', 'القضايا الأخلاقية والمعاصرة'],
+        archiveNote: 'يُرجع إلى البيانات والتوصيات الرسمية المنشورة عن المجلس ولجانه العلمية.',
+        filterKeys: ['الوسطية', 'المواطنة']
+      },
+      {
+        id: 'aaoifi-bahrain',
+        name: 'هيئة المحاسبة والمراجعة للمؤسسات المالية الإسلامية (AAOIFI)',
+        scope: 'دولي — معايير الصيرفة والتمويل الإسلامي (البحرين)',
+        methodology: 'مراجعة شرعية جماعية متخصصة تجمع بين فقهاء المعاملات وخبراء الاقتصاد والمحاسبة لضبط المعايير المالية الحديثة.',
+        domains: ['المرابحة والمشاركة والمضاربة', 'الصكوك الإسلامية', 'التأمين التكافلي', 'الحوكمة والرقابة الشرعية للمصارف'],
+        archiveNote: 'تُوثَّق الإحالات برقم المعيار الشرعي الصادر عن المجلس الشرعي للهيئة.',
+        filterKeys: ['المالية']
+      }
+    ];
+
+    function renderCouncils(filterKey) {
+      const grid = document.getElementById('councils-grid');
+      if (!grid) return;
+      const list = filterKey === 'all' ? FIQH_COUNCILS : FIQH_COUNCILS.filter(c => c.filterKeys.includes(filterKey));
+      grid.innerHTML = list.map(c => `
+        <article class="bg-white rounded-2xl border border-[#E7E0D2] p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-xs text-[#8A5D12] font-medium mb-2">
+              <i data-lucide="landmark" class="w-4 h-4"></i>
+              <span>${c.scope}</span>
+            </div>
+            <h3 class="font-amiri text-2xl font-bold text-[#0F4C4C] mb-2">${c.name}</h3>
+            <p class="text-xs sm:text-sm text-[#45504B] leading-relaxed mb-3"><strong>المنهجية:</strong> ${c.methodology}</p>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              ${c.domains.map(d => `<span class="px-2.5 py-1 rounded-lg bg-[#FAF8F3] border border-[#EDE6D8] text-[11px] text-[#35403B]">${d}</span>`).join('')}
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[#F0EAE0] text-[11px] text-[#5A6560]">
+            <strong>التوثيق:</strong> ${c.archiveNote}
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.council-filter').forEach(btn => {
+        const active = btn.getAttribute('data-council-filter') === filterKey;
+        btn.className = active
+          ? 'council-filter px-3 py-1.5 rounded-full border transition bg-[#0F4C4C] text-white border-[#0F4C4C]'
+          : 'council-filter px-3 py-1.5 rounded-full border transition bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C]';
+      });
+      lucide.createIcons();
+    }
+
+    document.addEventListener('click', (e) => {
+      const fBtn = e.target.closest('.council-filter');
+      if (fBtn) renderCouncils(fBtn.getAttribute('data-council-filter'));
+      const gBtn = e.target.closest('.geo-chip');
+      if (gBtn) {
+        const gVal = gBtn.getAttribute('data-geo');
+        renderTimeline(gVal);
+        document.querySelectorAll('.geo-chip').forEach(b => {
+          const active = b.getAttribute('data-geo') === gVal;
+          b.className = active
+            ? 'geo-chip px-3 py-1 rounded-full border bg-[#0F4C4C] text-white border-[#0F4C4C] transition'
+            : 'geo-chip px-3 py-1 rounded-full border bg-white text-[#48544E] border-[#DDD5C5] hover:border-[#0F4C4C] transition';
+        });
+      }
+      const cBtn = e.target.closest('[data-chain-open]');
+      if (cBtn) openModal(cBtn.getAttribute('data-chain-open'));
+    });
+
+    function updateCompareBar() {
+      const bar = document.getElementById('compare-bar');
+      const cnt = document.getElementById('compare-count');
+      if (!bar || !cnt) return;
+      cnt.textContent = state.compareIds.length;
+      bar.classList.toggle('hidden', state.compareIds.length === 0);
+    }
+
+    function openCompareModal() {
+      if (state.compareIds.length < 2) {
+        showToast('اختر عالمين على الأقل للمقارنة جنباً إلى جنب');
+        return;
+      }
+      const list = state.compareIds.map(id => SCHOLARS.find(s => s.id === id)).filter(Boolean);
+      const modal = document.getElementById('compare-modal');
+      const panel = document.getElementById('compare-panel');
+      panel.innerHTML = `
+        <div class="px-5 py-4 border-b border-[#E7E0D2] bg-[#FAF8F3] flex items-center justify-between">
+          <div>
+            <h2 class="font-amiri text-2xl font-bold text-[#0F4C4C]">المقارنة المنهجية السريعة</h2>
+            <p class="text-xs text-[#5A6560]">مقارنة وصفية دون تقييم رقمي أو ترتيب تفاضلي</p>
+          </div>
+          <button id="close-compare" type="button" class="p-2 rounded-xl text-[#6B7570] hover:bg-[#EAE3D5]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-5 overflow-auto flex-1">
+          <table class="w-full text-xs sm:text-sm border-collapse min-w-[600px]">
+            <thead>
+              <tr class="border-b border-[#E7E0D2] text-right">
+                <th class="p-2.5 text-[#6B7570] font-medium w-32">وجه المقارنة</th>
+                ${list.map(s => `<th class="p-2.5 font-amiri text-lg text-[#0F4C4C]">${s.shortName}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#F0EAE0] align-top">
+              <tr><td class="p-2.5 font-semibold text-[#5A6560]">المذهب والحقبة</td>${list.map(s => `<td class="p-2.5">${s.madhhab} • ${s.century}</td>`).join('')}</tr>
+              <tr><td class="p-2.5 font-semibold text-[#5A6560]">الحاضرة العلمية</td>${list.map(s => `<td class="p-2.5">${s.city}</td>`).join('')}</tr>
+              <tr><td class="p-2.5 font-semibold text-[#5A6560]">بصمة التميز</td>${list.map(s => `<td class="p-2.5 font-medium text-[#0F4C4C]">${s.spotlight}</td>`).join('')}</tr>
+              <tr><td class="p-2.5 font-semibold text-[#5A6560]">البراعة الفقهية</td>${list.map(s => `<td class="p-2.5">${(s.matrix.fiqh || []).join(' • ')}</td>`).join('')}</tr>
+              <tr><td class="p-2.5 font-semibold text-[#5A6560]">البعد الروحي والإنساني</td>${list.map(s => `<td class="p-2.5">${(s.matrix.spiritual || []).join(' • ')}</td>`).join('')}</tr>
+              <tr><td class="p-2.5 font-semibold text-[#5A6560]">المرجع الأول</td>${list.map(s => `<td class="p-2.5 font-medium">${s.books[0].title}</td>`).join('')}</tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      document.getElementById('close-compare').addEventListener('click', () => modal.classList.add('hidden'));
+      lucide.createIcons();
+    }
+
+    document.addEventListener('click', (e) => {
+      const cmpBtn = e.target.closest('[data-compare-id]');
+      if (cmpBtn) {
+        e.stopPropagation();
+        const id = cmpBtn.getAttribute('data-compare-id');
+        const idx = state.compareIds.indexOf(id);
+        if (idx >= 0) {
+          state.compareIds.splice(idx, 1);
+        } else if (state.compareIds.length >= 3) {
+          showToast('الحد الأقصى للمقارنة 3 علماء في وقت واحد');
+          return;
+        } else {
+          state.compareIds.push(id);
+        }
+        updateCompareBar();
+        renderGrid();
+      }
+      if (e.target.closest('#clear-compare')) {
+        state.compareIds = []; updateCompareBar(); renderGrid();
+      }
+      if (e.target.closest('#open-compare')) {
+        openCompareModal();
+      }
+      if (e.target.id === 'compare-modal') {
+        e.target.classList.add('hidden');
+      }
+      if (e.target.closest('#export-saved')) {
+        if (!state.savedIds.length) {
+          showToast('قائمتك المحفوظة فارغة حالياً — اضغط أيقونة الحفظ على أي بطاقة');
+          return;
+        }
+        const savedScholars = state.savedIds.map(id => SCHOLARS.find(s => s.id === id)).filter(Boolean);
+        const text = 'قائمة مراجعتي من أطلس العلماء الوسطيين:\n' + savedScholars.map((s, i) => `${i + 1}. ${s.shortName} (${s.madhhab} - ${s.century}) — ${s.spotlight} | المرجع: ${s.books[0].title}`).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('تم نسخ قائمة المراجعة مع المراجع')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+      const intentBtn = e.target.closest('[data-intent]');
+      if (intentBtn) {
+        const intent = intentBtn.getAttribute('data-intent');
+        if (intent === 'modern') {
+          switchTab('councils');
+          return;
+        }
+        const map = { trade: 'transactions', family: 'family', heart: 'ethics', diff: 'comparative' };
+        state.guideType = map[intent] || 'all';
+        state.guideMadhhab = 'all';
+        state.guideEra = 'all';
+        document.getElementById('guide-fatwa-type').value = state.guideType;
+        document.getElementById('guide-madhhab').value = 'all';
+        document.getElementById('guide-era').value = 'all';
+        renderGuideResults();
+        document.getElementById('guide-results').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    const I18N = {
+      ar: {
+        dir: 'rtl',
+        app_title: 'أطلس العلماء الوسطيين',
+        app_subtitle: 'خريطة الـ 20 عالماً عبر المذاهب الأربعة ومنهج البحث بالاحتياج',
+        nav_guide: 'دليل البحث والفتوى',
+        nav_atlas: 'الأطلس (20)',
+        nav_timeline: 'الخريطة الزمنية',
+        nav_councils: 'المجامع والنوازل',
+        nav_charter: 'الميثاق',
+        hero_title: 'ممن تأخذ فتواك؟ ابحث بالاحتياج والمنهج لا بالشهرة',
+        stat_scholars: 'عالماً (5 لكل مذهب)',
+        stat_axes: 'محاور لمصفوفة التميز',
+        stat_refs: 'مرجعاً ومصدراً موثّقاً',
+        step1_title: 'الخطوة 1: محدّد نوع الفتوى والمجال',
+        step2_title: 'تحقق من صحة نسبة المبدأ أو الفتوى قبل العمل بها',
+        btn_verify: 'فحص وتوثيق',
+        tl_title: 'الخريطة الزمنية والجغرافية وشبكة السند',
+        councils_title: 'المجامع الفقهية والمؤسسات العلمية المعتمدة',
+        charter_title: 'الدستور العلمي المعلن للمنصة',
+        search_ph: 'ابحث بالاسم، البلد (الجزائر، تونس، الشام، مصر...)، الكتاب، أو الوسم...',
+        rag_ph: 'ابحث عن: العرف، المقاصد، قرض بنكي، طلاق، قلق واكتئاب، ضرائب، عملات رقمية...'
+      },
+      fr: {
+        dir: 'ltr',
+        app_title: 'Atlas des Savants Modérés',
+        app_subtitle: 'Cartographie de 20 savants des 4 écoles juridiques & recherche par besoin',
+        nav_guide: 'Guide Fatwa',
+        nav_atlas: 'Atlas (20)',
+        nav_timeline: 'Chronologie',
+        nav_councils: 'Académies',
+        nav_charter: 'Charte',
+        hero_title: 'À qui demander une fatwa ? Cherchez par compétence et méthode',
+        stat_scholars: 'savants (5 par école)',
+        stat_axes: 'axes d’excellence',
+        stat_refs: 'références citées',
+        step1_title: 'Étape 1 : Choisir le type de question et le domaine',
+        step2_title: 'Vérifiez l’attribution d’un principe ou d’une fatwa',
+        btn_verify: 'Vérifier',
+        tl_title: 'Chronologie, géographie et chaînes de transmission',
+        councils_title: 'Académies de Fiqh et questions contemporaines',
+        charter_title: 'Charte scientifique et gouvernance de la plateforme',
+        search_ph: 'Rechercher par nom, ville (Algérie, Tunisie, Damas...), livre ou mot-clé...',
+        rag_ph: 'Ex : العرف، المقاصد، قرض بنكي، طلاق، قلق، ضرائب، عملات رقمية...'
+      },
+      en: {
+        dir: 'ltr',
+        app_title: 'Atlas of Moderate Scholars',
+        app_subtitle: '20 scholars across the 4 Sunni schools & need-based fatwa discovery',
+        nav_guide: 'Fatwa Guide',
+        nav_atlas: 'Atlas (20)',
+        nav_timeline: 'Timeline',
+        nav_councils: 'Councils',
+        nav_charter: 'Charter',
+        hero_title: 'Who should you ask? Search by expertise & method, not fame',
+        stat_scholars: 'scholars (5 per school)',
+        stat_axes: 'excellence axes',
+        stat_refs: 'cited references',
+        step1_title: 'Step 1: Select Fatwa Type & Domain',
+        step2_title: 'Verify a principle or fatwa attribution before relying on it',
+        btn_verify: 'Verify',
+        tl_title: 'Historical Timeline, Hubs & Lineage Chains',
+        councils_title: 'Fiqh Councils & Contemporary Collective Ijtihad',
+        charter_title: 'Published Scientific Charter & Safeguards',
+        search_ph: 'Search by name, city (Algeria, Tunisia, Damascus...), book, or tag...',
+        rag_ph: 'Try: العرف، المقاصد، قرض بنكي، طلاق، قلق، ضرائب، عملات رقمية...'
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = I18N[lang] || I18N.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dict.dir;
+      try { localStorage.setItem('atlas_lang', lang); } catch (e) {}
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const sInput = document.getElementById('filter-search');
+      if (sInput) sInput.placeholder = dict.search_ph;
+      const rInput = document.getElementById('rag-input');
+      if (rInput) rInput.placeholder = dict.rag_ph;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lang') === lang;
+        btn.className = active
+          ? 'lang-btn px-2.5 py-1 rounded-lg transition bg-[#0F4C4C] text-white'
+          : 'lang-btn px-2.5 py-1 rounded-lg transition text-[#48544E] hover:text-[#0F4C4C]';
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const lBtn = e.target.closest('.lang-btn');
+      if (lBtn) {
+        const lang = lBtn.getAttribute('data-lang');
+        setLanguage(lang);
+        showToast(lang === 'ar' ? 'تم التبديل إلى العربية' : (lang === 'fr' ? 'Langue : Français' : 'Language: English'));
+      }
+    });
+
+    let __recognition = null;
+    let __isListening = false;
+
+    function speakArabic(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('متصفحك لا يدعم القراءة الصوتية');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const lang = document.documentElement.lang || 'ar';
+        utter.lang = lang === 'fr' ? 'fr-FR' : (lang === 'en' ? 'en-US' : 'ar-SA');
+        utter.rate = 0.92; // Calm, clear pace for elderly/non-literate listeners
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('تعذّر تشغيل الصوت في هذا المتصفح');
+      }
+    }
+
+    function answerVoiceQuery(rawText) {
+      const box = document.getElementById('voice-answer');
+      const q = normalizeArabic(rawText);
+      if (!q) return;
+
+      const bridge = MODERN_TERM_BRIDGE.find(b => b.triggers.some(t => q.includes(t) || t.includes(q)));
+      let spoken = '';
+      let actionHtml = '';
+      let title = '';
+
+      if (bridge && bridge.mapKeywords.length === 0) {
+        title = 'مسألة عصرية جديدة — توجيه للمجامع الفقهية';
+        spoken = `هذه مسألة عصرية جديدة لا توجد في كتب التاريخ الفردية. أنصحك بالرجوع إلى الاجتهاد الجماعي في المجامع الفقهية المعتمدة مثل مجمع الفقه الإسلامي الدولي أو المجلس الإسلامي الأعلى.`;
+        actionHtml = `<button type="button" id="voice-open-councils" class="px-3.5 py-1.5 rounded-xl bg-[#0F4C4C] text-white text-xs font-medium hover:bg-[#176666] transition">افتح قسم المجامع الفقهية ←</button>`;
+      } else {
+        const terms = bridge ? [q, ...bridge.mapKeywords.map(k => normalizeArabic(k))] : [q];
+        const found = SCHOLARS.find(s => {
+          const hay = normalizeArabic([s.shortName, s.spotlight, s.humanBridge, ...s.principle.keywords, ...(s.matrix.fiqh || []), ...(s.matrix.spiritual || [])].join(' '));
+          return terms.some(t => t && hay.includes(t));
+        }) || (bridge && bridge.councilHint ? null : SCHOLARS[12]);
+
+        if (found) {
+          title = `الأنسب لسؤالك: ${found.shortName} (${found.madhhab})`;
+          spoken = `لسؤالك حول «${rawText}»، أنصحك بالاطلاع على منهج الإمام ${found.shortName} من المذهب ${found.madhhab}. تميّز في ${found.spotlight}. وكتابه الأساسي في هذا الباب هو ${found.books[0].title}. تذكّر أن هذا توجيه عام وليس فتوى شخصية.`;
+          actionHtml = `<button type="button" id="voice-open-scholar" data-vid="${found.id}" class="px-3.5 py-1.5 rounded-xl bg-[#0F4C4C] text-white text-xs font-medium hover:bg-[#176666] transition">افتح بطاقة ${found.shortName} ←</button>`;
+        } else {
+          title = 'توجيه عام إلى المجامع الفقهية';
+          spoken = `لم أجد مطابقة مباشرة في الكتب الفردية لسؤالك عن «${rawText}». أنصحك بمراجعة قسم المجامع الفقهية المعتمدة أو سؤال مفتٍ مؤهل.`;
+          actionHtml = `<button type="button" id="voice-open-councils" class="px-3.5 py-1.5 rounded-xl bg-[#0F4C4C] text-white text-xs font-medium hover:bg-[#176666] transition">افتح قسم المجامع الفقهية ←</button>`;
+        }
+      }
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="text-xs font-bold text-[#125846]">${escapeHtml(title)}</div>
+        <p class="text-sm text-[#1E2421] leading-relaxed">${escapeHtml(spoken)}</p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" id="voice-speak-btn" class="px-3.5 py-1.5 rounded-xl bg-[#B48738] text-white text-xs font-semibold hover:bg-[#9E752E] transition flex items-center gap-1.5">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>استمع للإجابة</span>
+          </button>
+          ${actionHtml}
+        </div>
+      `;
+
+      document.getElementById('voice-speak-btn').addEventListener('click', () => speakArabic(spoken));
+      const osBtn = document.getElementById('voice-open-scholar');
+      if (osBtn) osBtn.addEventListener('click', () => {
+        closeVoiceModal();
+        openModal(osBtn.getAttribute('data-vid'));
+      });
+      const ocBtn = document.getElementById('voice-open-councils');
+      if (ocBtn) ocBtn.addEventListener('click', () => {
+        closeVoiceModal();
+        switchTab('councils');
+      });
+
+      lucide.createIcons();
+      speakArabic(spoken);
+    }
+
+    function openVoiceModal() {
+      document.getElementById('voice-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeVoiceModal() {
+      document.getElementById('voice-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (__recognition && __isListening) {
+        try { __recognition.stop(); } catch (e) {}
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function startVoiceListening() {
+      const status = document.getElementById('voice-status');
+      const micBtn = document.getElementById('voice-mic-btn');
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRec) {
+        status.textContent = 'الميكروفون غير متاح في هذا المتصفح — اضغط على أحد الأسئلة الجاهزة بالأسفل أو اكتب سؤالك.';
+        return;
+      }
+
+      if (__isListening && __recognition) {
+        try { __recognition.stop(); } catch (e) {}
+        return;
+      }
+
+      try {
+        __recognition = new SpeechRec();
+        const lang = document.documentElement.lang || 'ar';
+        __recognition.lang = lang === 'fr' ? 'fr-FR' : (lang === 'en' ? 'en-US' : 'ar-DZ');
+        __recognition.interimResults = false;
+        __recognition.maxAlternatives = 1;
+
+        __recognition.onstart = () => {
+          __isListening = true;
+          status.textContent = 'أستمع إليك الآن... تكلّم بوضوح';
+          micBtn.classList.add('bg-[#A93E2D]', 'animate-pulse');
+          micBtn.classList.remove('bg-[#0F4C4C]');
+        };
+
+        __recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          status.textContent = `سمعتُ: «${transcript}»`;
+          document.getElementById('voice-text-input').value = transcript;
+          answerVoiceQuery(transcript);
+        };
+
+        __recognition.onerror = () => {
+          status.textContent = 'لم ألتقط الصوت بوضوح — جرّب الضغط مجدداً أو اختر سؤالاً جاهزاً بالأسفل.';
+        };
+
+        __recognition.onend = () => {
+          __isListening = false;
+          micBtn.classList.remove('bg-[#A93E2D]', 'animate-pulse');
+          micBtn.classList.add('bg-[#0F4C4C]');
+        };
+
+        __recognition.start();
+      } catch (e) {
+        status.textContent = 'تعذّر تشغيل الميكروفون — استخدم الأزرار الجاهزة بالأسفل.';
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#voice-fab')) openVoiceModal();
+      if (e.target.closest('#close-voice') || e.target.id === 'voice-modal') closeVoiceModal();
+      if (e.target.closest('#voice-mic-btn')) startVoiceListening();
+      const vq = e.target.closest('.voice-quick');
+      if (vq) {
+        const q = vq.getAttribute('data-voice-q');
+        document.getElementById('voice-text-input').value = q;
+        document.getElementById('voice-status').textContent = `السؤال: «${q}»`;
+        answerVoiceQuery(q);
+      }
+    });
+
+    document.addEventListener('submit', (e) => {
+      if (e.target && e.target.id === 'voice-text-form') {
+        e.preventDefault();
+        const val = document.getElementById('voice-text-input').value.trim();
+        if (val) answerVoiceQuery(val);
+      }
+    });
+
+    const READING_THEMES = ['light', 'sepia', 'dark'];
+    let __themeIdx = 0;
+    let __fontPx = 16;
+
+    function applyTheme(mode) {
+      document.body.classList.remove('theme-sepia', 'theme-dark');
+      if (mode === 'sepia') document.body.classList.add('theme-sepia');
+      if (mode === 'dark') document.body.classList.add('theme-dark');
+      try { localStorage.setItem('atlas_theme', mode); } catch (e) {}
+    }
+
+    function applyFontSize(px) {
+      __fontPx = Math.max(14, Math.min(22, px));
+      document.documentElement.style.fontSize = __fontPx + 'px';
+      try { localStorage.setItem('atlas_font_px', String(__fontPx)); } catch (e) {}
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#font-inc')) {
+        applyFontSize(__fontPx + 1);
+        showToast(`حجم الخط: ${__fontPx}px`);
+      }
+      if (e.target.closest('#font-dec')) {
+        applyFontSize(__fontPx - 1);
+        showToast(`حجم الخط: ${__fontPx}px`);
+      }
+      if (e.target.closest('#theme-cycle')) {
+        __themeIdx = (__themeIdx + 1) % READING_THEMES.length;
+        const mode = READING_THEMES[__themeIdx];
+        applyTheme(mode);
+        showToast(mode === 'sepia' ? 'نمط القراءة: دافئ (مريح للعين)' : (mode === 'dark' ? 'نمط القراءة: ليلي' : 'نمط القراءة: فاتح'));
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.classList.contains('reviewer-vote')) {
+        const selects = Array.from(document.querySelectorAll('.reviewer-vote'));
+        const approved = selects.filter(s => s.value === 'approved').length;
+        const revise = selects.some(s => s.value === 'revise');
+        const badge = document.getElementById('committee-result-badge');
+        if (!badge) return;
+        if (approved === 3) {
+          badge.textContent = 'الحالة: معتمد للنشر ✓ (توافق ثلاثي 3 / 3)';
+          badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#EBF5F1] text-[#125846] border border-[#C3E2D5]';
+        } else if (revise) {
+          badge.textContent = `الحالة: معاد للمراجعة والتوثيق (${approved} / 3 موافق)`;
+          badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#FDF4F2] text-[#9B3323] border border-[#E6C5BE]';
+        } else {
+          badge.textContent = `الحالة: قيد المراجعة (${approved} / 3)`;
+          badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#FBF3E4] text-[#8A5D12] border border-[#EDD7AD]';
+        }
+      }
+    });
+
+    
+    const COMMITTEE_AUDIT = {
+      'abu-hanifa': { status: 'ready', note: 'نص حرفي موثّق' },
+      'abu-yusuf': { status: 'print_check', note: 'يُدقَّق رقم الصفحة في طبعة الخراج المستقلة' },
+      'sarakhsi': { status: 'ready', note: 'نص حرفي موثّق' },
+      'ibn-abidin': { status: 'ready', note: 'نص حرفي موثّق' },
+      'zarqa': { status: 'ready', note: 'نص حرفي موثّق' },
+      'malik': { status: 'ready', note: 'نص حرفي موثّق' },
+      'ibn-rushd-jadd': { status: 'print_check', note: 'يُدقَّق موضع نص حرفي مفرد ورقم صفحته' },
+      'shatibi': { status: 'ready', note: 'نص حرفي موثّق' },
+      'ibn-ashur': { status: 'ready', note: 'نص حرفي موثّق' },
+      'ibn-badis': { status: 'print_check', note: 'يُدقَّق اقتباس حرفي من المقالة نفسها' },
+      'shafii': { status: 'ready', note: 'نص حرفي موثّق' },
+      'ghazali': { status: 'ready', note: 'مع مراجعة تخريج الأحاديث في الإحياء' },
+      'nawawi': { status: 'ready', note: 'موثّق بالجزء والصفحة' },
+      'suyuti': { status: 'ready', note: 'نص حرفي موثّق' },
+      'zuhayli': { status: 'print_check', note: 'يُدقَّق اقتباس حرفي مفرد من المقدمة' },
+      'ahmad': { status: 'ready', note: 'نص حرفي موثّق' },
+      'ibn-qudama': { status: 'print_check', note: 'يُثبّت رقم الصفحة في طبعة التركي' },
+      'ibn-rajab': { status: 'ready', note: 'نص حرفي موثّق (انتباه: الوفاة 795 هـ لا 695 هـ)' },
+      'buhuti': { status: 'ready', note: 'نص حرفي موثّق' },
+      'saadi': { status: 'ready', note: 'نص حرفي موثّق' }
+    };
+
+    let __auditFilter = 'all';
+    function loadAuditSigned() {
+      try {
+        const raw = localStorage.getItem('atlas_committee_signed');
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    let __auditSigned = loadAuditSigned();
+
+    function saveAuditSigned() {
+      try { localStorage.setItem('atlas_committee_signed', JSON.stringify(__auditSigned)); } catch (e) {}
+    }
+
+    function renderCommitteeAudit() {
+      const tbody = document.getElementById('committee-audit-tbody');
+      const badge = document.getElementById('audit-signed-badge');
+      if (badge) badge.textContent = `توقيعات محلية: ${__auditSigned.length} / ${SCHOLARS.length}`;
+      if (!tbody) return;
+
+      const list = SCHOLARS.filter((s) => {
+        const info = COMMITTEE_AUDIT[s.id] || { status: 'ready', note: '' };
+        if (__auditFilter === 'all') return true;
+        return info.status === __auditFilter;
+      });
+
+      tbody.innerHTML = list.map((s) => {
+        const origIdx = SCHOLARS.indexOf(s) + 1;
+        const info = COMMITTEE_AUDIT[s.id] || { status: 'ready', note: '—' };
+        const checked = __auditSigned.includes(s.id) ? 'checked' : '';
+        const statusClass = info.status === 'print_check'
+          ? 'text-[#8A5D12] bg-[#FBF3E4] border-[#EDD7AD]'
+          : 'text-[#125846] bg-[#EBF5F1] border-[#C3E2D5]';
+        return `
+          <tr class="hover:bg-[#FAF8F3] transition-colors">
+            <td class="p-2.5 text-[#6B7570] font-mono">${origIdx}</td>
+            <td class="p-2.5">
+              <button type="button" data-audit-open="${s.id}" class="text-[#0F4C4C] font-semibold hover:underline text-right">${escapeHtml(s.shortName)}</button>
+              <span class="block text-[10px] text-[#6B7570]">ت ${escapeHtml(s.deathHijri)}</span>
+            </td>
+            <td class="p-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${MADHHAB_CLASSES[s.madhhab]}">${escapeHtml(s.madhhab)}</span></td>
+            <td class="p-2.5 text-[#37423C] leading-relaxed">${escapeHtml(s.principle.source)}</td>
+            <td class="p-2.5"><span class="inline-block px-2 py-1 rounded-lg border text-[10px] leading-snug ${statusClass}">${escapeHtml(info.note)}</span></td>
+            <td class="p-2.5 text-center"><input type="checkbox" data-audit-sign="${s.id}" ${checked} class="w-4 h-4 accent-[#0F4C4C] cursor-pointer" aria-label="توقيع مراجعة ${escapeHtml(s.shortName)}" /></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportCommitteeCsv() {
+      const headers = ['#', 'العالم', 'الوفاة', 'المذهب', 'موضوع المبدأ', 'المصدر والطبعة والجزء/الصفحة', 'ملاحظة للجنة', 'حالة المراجعة المحلية'];
+      const rows = SCHOLARS.map((s, idx) => {
+        const info = COMMITTEE_AUDIT[s.id] || { note: '' };
+        const signed = __auditSigned.includes(s.id) ? 'مراجع محلياً' : 'قيد الانتظار';
+        return [idx + 1, s.shortName, s.deathHijri, s.madhhab, s.principle.topic, s.principle.source, info.note, signed]
+          .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+      });
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'atlas_committee_audit_20.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير جدول التدقيق (CSV) لأعضاء اللجنة');
+    }
+
+    document.addEventListener('click', (e) => {
+      const filterBtn = e.target.closest('.audit-filter-btn');
+      if (filterBtn) {
+        __auditFilter = filterBtn.getAttribute('data-audit-filter');
+        document.querySelectorAll('.audit-filter-btn').forEach((b) => {
+          const active = b === filterBtn;
+          b.className = active
+            ? 'audit-filter-btn px-3 py-1.5 rounded-full border border-[#0F4C4C] bg-[#0F4C4C] text-white font-medium'
+            : 'audit-filter-btn px-3 py-1.5 rounded-full border border-[#DDD5C5] bg-[#FAF8F3] text-[#1E2421] font-medium';
+        });
+        renderCommitteeAudit();
+      }
+      const openBtn = e.target.closest('[data-audit-open]');
+      if (openBtn) openModal(openBtn.getAttribute('data-audit-open'));
+      if (e.target.closest('#export-audit-csv')) exportCommitteeCsv();
+    });
+
+    document.addEventListener('change', (e) => {
+      const signBox = e.target.closest('[data-audit-sign]');
+      if (signBox) {
+        const sid = signBox.getAttribute('data-audit-sign');
+        if (signBox.checked) {
+          if (!__auditSigned.includes(sid)) __auditSigned.push(sid);
+        } else {
+          __auditSigned = __auditSigned.filter(x => x !== sid);
+        }
+        saveAuditSigned();
+        const badge = document.getElementById('audit-signed-badge');
+        if (badge) badge.textContent = `توقيعات محلية: ${__auditSigned.length} / ${SCHOLARS.length}`;
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      init();
+      renderCommitteeAudit();
+      try {
+        const savedLang = localStorage.getItem('atlas_lang');
+        if (savedLang && I18N[savedLang]) setLanguage(savedLang);
+        const savedTheme = localStorage.getItem('atlas_theme');
+        if (savedTheme && READING_THEMES.includes(savedTheme)) {
+          __themeIdx = READING_THEMES.indexOf(savedTheme);
+          applyTheme(savedTheme);
+        }
+        const savedFont = parseInt(localStorage.getItem('atlas_font_px'), 10);
+        if (!isNaN(savedFont)) applyFontSize(savedFont);
+      } catch (e) {}
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>

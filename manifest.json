@@ -1,0 +1,26 @@
+{
+  "name": "أطلس العلماء الوسطيين",
+  "short_name": "أطلس العلماء",
+  "description": "منصة مرجعية وسطية موثّقة لاكتشاف العلماء والمذاهب الأربعة والمجامع الفقهية حسب نوع الفتوى والاحتياج.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8F3",
+  "theme_color": "#0F4C4C",
+  "categories": [
+    "education",
+    "reference",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "./atlas_icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
