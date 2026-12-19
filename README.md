@@ -1,6 +1,7 @@
 # أطلس العلماء الوسطيين (Atlas of Moderate Scholars)
 
-[[https://zenodo.org/badge/DOI/10.5281/zenodo.25425363.svg]](https://doi.org/10.5281/zenodo.25425363)
+<a href="https://doi.org/10.5281/zenodo.25425363"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25425363.svg" alt="DOI"></a>
+
 
 **الحالة (Status):** `v1.1.0` — مسودة مفتوحة الوصول بانتظار المراجعة العلمية الخارجية (**0** موافقات لجان خارجية مسجّلة حتى تاريخه). علامات التحقق داخل المتصفح شخصية ومحلية فقط ولا تمثّل توقيعاً مؤسسياً.
 
